@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -16,7 +17,7 @@ h3{color:#164467;margin-top:0}
 input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccd5df;border-radius:7px;font-size:14px}
 button{padding:10px 14px;background:#1671ad;color:white;border:0;border-radius:7px;margin:3px;cursor:pointer}
 button:disabled{opacity:.6}
-.red{background:#c0392b}.green{background:#16804b}.gray{background:#65758b}
+.red{background:#c0392b}.green{background:#16804b}.gray{background:#65758b}.orange{background:#e67e22}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}
 th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
@@ -28,12 +29,12 @@ img{max-width:100px;height:auto;border-radius:5px}
 label{font-size:13px;font-weight:bold}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 @media print{
- button,input,select,textarea,#login,.no-print{display:none!important}
- body{background:white}
- .card{box-shadow:none}
- table{min-width:0;font-size:10px}
- th,td{padding:4px}
- header{background:white;color:black}
+button,input,select,textarea,#login,.no-print,#userPanel{display:none!important}
+body{background:white}
+.card{box-shadow:none}
+table{min-width:0;font-size:10px}
+th,td{padding:4px}
+header{background:white;color:black}
 }
 </style>
 </head>
@@ -64,9 +65,16 @@ label{font-size:13px;font-weight:bold}
 <div id="msg" class="status">Siap.</div>
 </section>
 
+<nav class="card no-print" style="display:flex;flex-wrap:wrap;gap:5px">
+<button onclick="goSection('inputPanel')">Monitoring</button>
+<button onclick="goSection('docPanel')">Dokumentasi</button>
+<button onclick="goSection('archivePanel')">Arsip</button>
+<button id="userMenu" class="orange hidden" onclick="goSection('userPanel')">Pengaturan User</button>
+</nav>
+
+<!-- MONITORING -->
 <section id="inputPanel" class="card">
 <h3>Monitoring Alat Berat</h3>
-
 <input type="hidden" id="mid">
 
 <label>Tanggal</label>
@@ -99,14 +107,8 @@ label{font-size:13px;font-weight:bold}
 <input id="supervisor" placeholder="Nama pengawas">
 
 <div class="grid">
-<div>
-<label>Jam Mulai</label>
-<input type="time" id="start">
-</div>
-<div>
-<label>Jam Akhir</label>
-<input type="time" id="end">
-</div>
+<div><label>Jam Mulai</label><input type="time" id="start"></div>
+<div><label>Jam Akhir</label><input type="time" id="end"></div>
 </div>
 
 <label>Total Jam Otomatis</label>
@@ -125,9 +127,9 @@ label{font-size:13px;font-weight:bold}
 <button class="gray" onclick="resetMonitoring()">RESET</button>
 </section>
 
+<!-- DOKUMENTASI -->
 <section id="docPanel" class="card">
 <h3>Dokumentasi Pekerjaan</h3>
-
 <input type="hidden" id="did">
 
 <label>Tanggal</label>
@@ -158,13 +160,12 @@ label{font-size:13px;font-weight:bold}
 <button class="gray" onclick="resetDoc()">RESET</button>
 </section>
 
-<section class="card">
+<!-- ARSIP -->
+<section id="archivePanel" class="card">
 <h3>Arsip Laporan</h3>
 
 <label>Filter Divisi</label>
-<select id="filterDiv">
-<option value="">Semua Divisi</option>
-</select>
+<select id="filterDiv"><option value="">Semua Divisi</option></select>
 
 <label>Filter Bulan</label>
 <input type="month" id="filterMonth">
@@ -179,7 +180,7 @@ label{font-size:13px;font-weight:bold}
 <input id="search" placeholder="Cari blok / alat / pekerjaan">
 
 <button onclick="loadData()">MUAT ULANG</button>
-<button class="green" onclick="exportCSV()">EXPORT EXCEL (CSV)</button>
+<button class="green" onclick="exportCSV()">EXPORT CSV</button>
 <button class="gray" onclick="window.print()">CETAK / PDF</button>
 
 <h3>Monitoring</h3>
@@ -209,7 +210,44 @@ label{font-size:13px;font-weight:bold}
 </div>
 </section>
 
-<section class="card">
+<!-- PENGATURAN USER -->
+<section id="userPanel" class="card hidden">
+<h3>Pengaturan User Viewer</h3>
+<p>Admin dapat membuat akun khusus untuk melihat laporan dan export.</p>
+
+<div class="card">
+<h3>Tambah User Baru</h3>
+
+<label>Nama User</label>
+<input id="uName" placeholder="Nama user">
+
+<label>Email Login</label>
+<input id="uEmail" type="email" placeholder="Email login user">
+
+<label>Password</label>
+<input id="uPassword" type="password" placeholder="Password minimal 6 karakter">
+
+<button class="green" onclick="createViewer()">TAMBAH USER</button>
+<div id="userMsg" class="status">Isi nama, email dan password.</div>
+</div>
+
+<div class="card">
+<h3>Daftar User</h3>
+<div class="wrap">
+<table style="min-width:600px">
+<thead>
+<tr>
+<th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Aksi</th>
+</tr>
+</thead>
+<tbody id="userRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- PENGESAHAN -->
+<section id="approvalPanel" class="card">
 <h3>Pengesahan Laporan Bulanan</h3>
 
 <label>Bulan</label>
@@ -239,13 +277,14 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,
+createUserWithEmailAndPassword
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
 getFirestore,doc,getDoc,collection,addDoc,getDocs,
-updateDoc,deleteDoc,serverTimestamp
+updateDoc,deleteDoc,serverTimestamp,setDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -266,7 +305,11 @@ const appFirebase=initializeApp(firebaseConfig);
 const auth=getAuth(appFirebase);
 const db=getFirestore(appFirebase);
 
-let user=null,profile=null,mon=[],docs=[];
+/* AUTH KEDUA UNTUK BUAT USER */
+const appCreator=initializeApp(firebaseConfig,"ViewerCreator");
+const authCreator=getAuth(appCreator);
+
+let user=null,profile=null,mon=[],docs=[],userList=[];
 const $=id=>document.getElementById(id);
 
 const divs=Array.from({length:10},(_,i)=>
@@ -281,29 +324,31 @@ o.textContent=d.replace("_"," ");
 $(id).appendChild(o);
 });
 }
-
 fill("division");
 fill("ddivision");
 fill("apdiv");
 fill("filterDiv",true);
 
-const today=new Date();
-const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000)
-.toISOString().slice(0,10);
-
+const now=new Date();
+const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 $("date").value=$("ddate").value=localDate;
 $("filterMonth").value=$("apmonth").value=localDate.slice(0,7);
 
 function msg(t){$("msg").textContent=t}
-function admin(){return profile?.role==="admin"&&profile?.active===true}
-
+function isAdmin(){return profile?.role==="admin"&&profile?.active===true}
 function esc(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+function col(d,c){return collection(db,"divisions",d,c)}
 
+window.goSection=id=>{
+document.querySelectorAll("#inputPanel,#docPanel,#archivePanel,#userPanel,#approvalPanel")
+.forEach(x=>x.classList.add("hidden"));
+$(id).classList.remove("hidden");
+if(id==="userPanel"&&isAdmin())loadUsers();
+};
+
+/* JAM */
 $("start").oninput=$("end").oninput=()=>{
 let a=$("start").value,b=$("end").value;
 if(!a||!b){$("hours").value="";return}
@@ -313,69 +358,38 @@ if(n<0)n+=1440;
 $("hours").value=(n/60).toFixed(2)+" jam";
 };
 
+/* CLOUDINARY */
 async function upload(file){
 if(!file)return "";
 if(file.size>8*1024*1024)throw Error("Foto maksimal 8 MB");
-
 let f=new FormData();
 f.append("file",file);
 f.append("upload_preset",PRESET);
 f.append("folder","monitoring-alat-berat");
-
-let r=await fetch(
-"https://api.cloudinary.com/v1_1/"+CLOUD+"/image/upload",
-{method:"POST",body:f}
-);
-
+let r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/image/upload",{method:"POST",body:f});
 let d=await r.json();
 if(!r.ok)throw Error(d.error?.message||"Upload foto gagal");
 return d.secure_url;
 }
 
-function col(d,c){
-return collection(db,"divisions",d,c);
-}
-
 /* LOGIN */
-
 async function loginUser(){
 const email=$("email").value.trim().toLowerCase();
 const password=$("password").value;
 const btn=document.querySelector("#login button");
-
-if(!email||!password){
-$("loginMsg").textContent="Email dan password wajib diisi.";
-return;
-}
-
+if(!email||!password){$("loginMsg").textContent="Email dan password wajib diisi.";return;}
 btn.disabled=true;
 btn.textContent="MEMERIKSA...";
-$("loginMsg").textContent="Menghubungkan ke Firebase...";
-
+$("loginMsg").textContent="Menghubungkan...";
 try{
 await signInWithEmailAndPassword(auth,email,password);
-$("loginMsg").textContent="Login berhasil...";
 }catch(e){
-let pesan="Login gagal: "+e.code;
-
-if(e.code==="auth/invalid-credential"||
-e.code==="auth/wrong-password"||
-e.code==="auth/user-not-found"){
-pesan="Email atau password salah. Periksa akun Firebase Authentication.";
-}
-else if(e.code==="auth/unauthorized-domain"){
-pesan="Domain GitHub belum diizinkan di Firebase Authentication.";
-}
-else if(e.code==="auth/too-many-requests"){
-pesan="Terlalu banyak percobaan. Tunggu beberapa saat.";
-}
-else if(e.code==="auth/network-request-failed"){
-pesan="Internet bermasalah. Periksa koneksi.";
-}
-else{
-pesan=e.message;
-}
-$("loginMsg").textContent=pesan;
+let p="Login gagal: "+e.code;
+if(e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"||e.code==="auth/user-not-found")p="Email atau password salah.";
+else if(e.code==="auth/unauthorized-domain")p="Domain website belum diizinkan di Firebase Authentication.";
+else if(e.code==="auth/too-many-requests")p="Terlalu banyak percobaan. Tunggu beberapa saat.";
+else if(e.code==="auth/network-request-failed")p="Internet bermasalah.";
+$("loginMsg").textContent=p;
 }finally{
 btn.disabled=false;
 btn.textContent="LOGIN";
@@ -383,57 +397,39 @@ btn.textContent="LOGIN";
 }
 window.loginUser=loginUser;
 
-/* KELUAR */
-
 window.logout=async()=>{
-try{
 await signOut(auth);
 $("password").value="";
 $("loginMsg").textContent="Silakan login kembali.";
-}catch(e){
-$("loginMsg").textContent=e.message;
-}
 };
 
-/* PEMERIKSAAN LOGIN DAN PROFIL */
-
+/* CEK PROFILE */
 onAuthStateChanged(auth,async u=>{
 user=u;
-
 if(!u){
 $("login").classList.remove("hidden");
 $("app").classList.add("hidden");
 return;
 }
-
 $("loginMsg").textContent="Memeriksa profil...";
 try{
 let s=await getDoc(doc(db,"users",u.uid));
-
-if(!s.exists())throw Error("Profil tidak ditemukan. Periksa Firestore users.");
+if(!s.exists())throw Error("Profil tidak ditemukan di Firestore users.");
 profile=s.data();
-
-if(profile.active!==true)
-throw Error("Akun tidak aktif. Periksa profil Firestore.");
-
-if(!["admin","viewer"].includes(profile.role))
-throw Error("Role tidak valid. Gunakan admin atau viewer.");
+if(profile.active!==true)throw Error("Akun tidak aktif.");
+if(!["admin","viewer"].includes(profile.role))throw Error("Role tidak valid.");
 
 $("login").classList.add("hidden");
 $("app").classList.remove("hidden");
-
 $("userInfo").textContent=(profile.name||u.email)+" | "+profile.role.toUpperCase();
 
-if(!admin()){
-$("inputPanel").classList.add("hidden");
-$("docPanel").classList.add("hidden");
-}else{
-$("inputPanel").classList.remove("hidden");
-$("docPanel").classList.remove("hidden");
-}
+$("userMenu").classList.toggle("hidden",!isAdmin());
+$("inputPanel").classList.toggle("hidden",!isAdmin());
+$("docPanel").classList.toggle("hidden",!isAdmin());
+$("approvalPanel").classList.toggle("hidden",!isAdmin());
 
 await loadData();
-
+goSection("archivePanel");
 }catch(e){
 $("login").classList.remove("hidden");
 $("app").classList.add("hidden");
@@ -442,8 +438,7 @@ await signOut(auth);
 }
 });
 
-/* RESET MONITORING */
-
+/* MONITORING */
 window.resetMonitoring=()=>{
 $("mid").value="";
 ["equipment","location","job","supervisor","start","end","hours","result"]
@@ -453,339 +448,228 @@ $("date").value=localDate;
 $("division").value="DIVISI_01";
 };
 
-/* SIMPAN MONITORING */
-
 window.saveMonitoring=async()=>{
-if(!admin())return;
-
+if(!isAdmin())return;
 try{
-msg("Mengunggah foto dan menyimpan...");
-
-let id=$("mid").value;
-let div=$("division").value;
+msg("Menyimpan monitoring...");
+let id=$("mid").value,div=$("division").value;
 let old=mon.find(x=>x.id===id);
-
 let p1=$("photo1").files[0]?await upload($("photo1").files[0]):old?.photo1||"";
 let p2=$("photo2").files[0]?await upload($("photo2").files[0]):old?.photo2||"";
-
 let data={
-date:$("date").value,
-division:div,
-equipment:$("equipment").value,
-location:$("location").value,
-job:$("job").value,
-supervisor:$("supervisor").value,
-start:$("start").value,
-end:$("end").value,
-hours:Number(($("hours").value||"0").replace(" jam","")),
-result:$("result").value,
-photo1:p1,photo2:p2,
-updatedAt:serverTimestamp()
+date:$("date").value,division:div,equipment:$("equipment").value,
+location:$("location").value,job:$("job").value,
+supervisor:$("supervisor").value,start:$("start").value,
+end:$("end").value,hours:Number(($("hours").value||"0").replace(" jam","")),
+result:$("result").value,photo1:p1,photo2:p2,updatedAt:serverTimestamp()
 };
-
-if(!data.date||!data.equipment||!data.location||!data.job){
-throw Error("Tanggal, alat, lokasi dan pekerjaan wajib diisi.");
-}
-
+if(!data.date||!data.equipment||!data.location||!data.job)throw Error("Tanggal, alat, lokasi dan pekerjaan wajib diisi.");
 if(id){
 if(old&&old.division!==div){
 await deleteDoc(doc(db,"divisions",old.division,"monitoring",id));
 await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()});
-}else{
-await updateDoc(doc(db,"divisions",div,"monitoring",id),data);
-}
-}else{
-await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()});
-}
-
+}else await updateDoc(doc(db,"divisions",div,"monitoring",id),data);
+}else await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()});
 resetMonitoring();
 await loadData();
 msg("Monitoring berhasil disimpan.");
-}catch(e){
-msg("Gagal: "+e.message);
-}
+}catch(e){msg("Gagal: "+e.message);}
 };
 
-/* RESET DOKUMENTASI */
-
+/* DOKUMENTASI */
 window.resetDoc=()=>{
 $("did").value="";
-["dequipment","dlocation","djob","dsupervisor","dnotes"]
-.forEach(x=>$(x).value="");
+["dequipment","dlocation","djob","dsupervisor","dnotes"].forEach(x=>$(x).value="");
 $("dphoto").value="";
 $("ddate").value=localDate;
 $("ddivision").value="DIVISI_01";
 };
 
-/* SIMPAN DOKUMENTASI */
-
 window.saveDocumentation=async()=>{
-if(!admin())return;
-
+if(!isAdmin())return;
 try{
-msg("Mengunggah foto dokumentasi...");
-
-let id=$("did").value,div=$("ddivision").value;
-let old=docs.find(x=>x.id===id);
+msg("Mengunggah dokumentasi...");
+let id=$("did").value,div=$("ddivision").value,old=docs.find(x=>x.id===id);
 let p=$("dphoto").files[0]?await upload($("dphoto").files[0]):old?.photo||"";
-
 if(!p)throw Error("Foto wajib dipilih.");
-
 let data={
-date:$("ddate").value,
-division:div,
-equipment:$("dequipment").value,
-location:$("dlocation").value,
-job:$("djob").value,
-supervisor:$("dsupervisor").value,
-notes:$("dnotes").value,
-photo:p,
-updatedAt:serverTimestamp()
+date:$("ddate").value,division:div,equipment:$("dequipment").value,
+location:$("dlocation").value,job:$("djob").value,
+supervisor:$("dsupervisor").value,notes:$("dnotes").value,
+photo:p,updatedAt:serverTimestamp()
 };
-
-if(!data.date||!data.location||!data.job){
-throw Error("Tanggal, lokasi dan pekerjaan wajib diisi.");
-}
-
+if(!data.date||!data.location||!data.job)throw Error("Tanggal, lokasi dan pekerjaan wajib diisi.");
 if(id){
 if(old&&old.division!==div){
 await deleteDoc(doc(db,"divisions",old.division,"documentation",id));
 await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()});
-}else{
-await updateDoc(doc(db,"divisions",div,"documentation",id),data);
-}
-}else{
-await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()});
-}
-
+}else await updateDoc(doc(db,"divisions",div,"documentation",id),data);
+}else await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()});
 resetDoc();
 await loadData();
 msg("Dokumentasi berhasil disimpan.");
-}catch(e){
-msg("Gagal: "+e.message);
-}
+}catch(e){msg("Gagal: "+e.message);}
 };
 
 /* LOAD DATA */
-
 window.loadData=async()=>{
 if(!user)return;
-
 try{
-msg("Mengambil arsip...");
+msg("Mengambil data...");
 mon=[];docs=[];
-
 for(let d of divs){
 let a=await getDocs(col(d,"monitoring"));
 a.forEach(s=>mon.push({id:s.id,division:d,...s.data()}));
-
 let b=await getDocs(col(d,"documentation"));
 b.forEach(s=>docs.push({id:s.id,division:d,...s.data()}));
 }
-
 mon.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 docs.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-
 render();
-msg("Arsip berhasil dimuat.");
-}catch(e){
-msg("Gagal memuat data: "+e.message);
-}
+msg("Data berhasil dimuat.");
+}catch(e){msg("Gagal memuat: "+e.message);}
 };
 
 /* FILTER */
-
 function filt(arr){
-let d=$("filterDiv").value;
-let m=$("filterMonth").value;
-let q=$("search").value.toLowerCase();
-
+let d=$("filterDiv").value,m=$("filterMonth").value,q=$("search").value.toLowerCase();
 return arr.filter(x=>
 (!d||x.division===d)&&
 (!m||(x.date||"").startsWith(m))&&
-(!q||[
-x.location,x.equipment,x.job,x.result,x.notes,x.supervisor
-].join(" ").toLowerCase().includes(q))
+(!q||[x.location,x.equipment,x.job,x.result,x.notes,x.supervisor].join(" ").toLowerCase().includes(q))
 );
 }
+$("filterDiv").onchange=$("filterMonth").oninput=$("search").oninput=$("filterType").onchange=render;
 
-$("filterDiv").onchange=
-$("filterMonth").oninput=
-$("search").oninput=
-$("filterType").onchange=render;
-
-/* AKSI */
-
-function act(id,type){
-return admin()?
-`<button onclick="editData('${type}','${id}')">Edit</button>
-<button class="red" onclick="delData('${type}','${id}')">Hapus</button>`:
-"";
+/* TAMPIL DATA */
+function action(id,type){
+return isAdmin()?`<button onclick="editData('${type}','${id}')">Edit</button><button class="red" onclick="delData('${type}','${id}')">Hapus</button>`:"";
 }
-
-/* TAMPIL ARSIP */
-
 function render(){
 let m=filt(mon),d=filt(docs),type=$("filterType").value;
-
 $("rows").innerHTML=(type==="documentation"?[]:m).map(x=>`
 <tr>
-<td>${esc(x.date)}</td>
-<td>${esc(x.division)}</td>
-<td>${esc(x.equipment)}</td>
-<td>${esc(x.location)}</td>
-<td>${esc(x.job)}</td>
+<td>${esc(x.date)}</td><td>${esc(x.division)}</td><td>${esc(x.equipment)}</td>
+<td>${esc(x.location)}</td><td>${esc(x.job)}</td>
 <td>${esc(x.start)} - ${esc(x.end)}<br>${esc(x.hours||0)} jam</td>
 <td>${esc(x.result)}</td>
-<td>
-${x.photo1?`<a target="_blank" rel="noopener" href="${esc(x.photo1)}">HM Awal</a>`:""}
-<br>
-${x.photo2?`<a target="_blank" rel="noopener" href="${esc(x.photo2)}">HM Akhir</a>`:""}
-</td>
-<td>${act(x.id,"m")}</td>
+<td>${x.photo1?`<a target="_blank" rel="noopener" href="${esc(x.photo1)}">HM Awal</a>`:""}<br>${x.photo2?`<a target="_blank" rel="noopener" href="${esc(x.photo2)}">HM Akhir</a>`:""}</td>
+<td>${action(x.id,"m")}</td>
 </tr>`).join("")||"<tr><td colspan='9'>Tidak ada data.</td></tr>";
 
 $("drows").innerHTML=(type==="monitoring"?[]:d).map(x=>`
 <tr>
-<td>${esc(x.date)}</td>
-<td>${esc(x.division)}</td>
-<td>${esc(x.equipment)}</td>
-<td>${esc(x.location)}</td>
-<td>${esc(x.job)}</td>
-<td>${esc(x.supervisor)}</td>
-<td>
-${x.photo?`<a target="_blank" rel="noopener" href="${esc(x.photo)}"><img src="${esc(x.photo)}" alt="Foto"></a>`:""}
-</td>
-<td>${esc(x.notes)}</td>
-<td>${act(x.id,"d")}</td>
+<td>${esc(x.date)}</td><td>${esc(x.division)}</td><td>${esc(x.equipment)}</td>
+<td>${esc(x.location)}</td><td>${esc(x.job)}</td><td>${esc(x.supervisor)}</td>
+<td>${x.photo?`<a target="_blank" rel="noopener" href="${esc(x.photo)}"><img src="${esc(x.photo)}"></a>`:""}</td>
+<td>${esc(x.notes)}</td><td>${action(x.id,"d")}</td>
 </tr>`).join("")||"<tr><td colspan='9'>Tidak ada data.</td></tr>";
 }
 
-/* EDIT DATA */
-
+/* EDIT */
 window.editData=(type,id)=>{
-if(!admin())return;
-
+if(!isAdmin())return;
 if(type==="m"){
-let x=mon.find(v=>v.id===id);
-if(!x)return;
-
+let x=mon.find(v=>v.id===id);if(!x)return;
 $("mid").value=id;
-["date","division","equipment","location","job","supervisor","start","end","result"]
-.forEach(k=>$(k).value=x[k]||"");
+["date","division","equipment","location","job","supervisor","start","end","result"].forEach(k=>$(k).value=x[k]||"");
 $("hours").value=(x.hours||0)+" jam";
-window.scrollTo({top:0,behavior:"smooth"});
+goSection("inputPanel");
 }else{
-let x=docs.find(v=>v.id===id);
-if(!x)return;
-
-$("did").value=id;
-$("ddate").value=x.date||"";
+let x=docs.find(v=>v.id===id);if(!x)return;
+$("did").value=id;$("ddate").value=x.date||"";
 $("ddivision").value=x.division||"DIVISI_01";
-$("dequipment").value=x.equipment||"";
-$("dlocation").value=x.location||"";
-$("djob").value=x.job||"";
-$("dsupervisor").value=x.supervisor||"";
+$("dequipment").value=x.equipment||"";$("dlocation").value=x.location||"";
+$("djob").value=x.job||"";$("dsupervisor").value=x.supervisor||"";
 $("dnotes").value=x.notes||"";
-window.scrollTo({top:0,behavior:"smooth"});
+goSection("docPanel");
 }
 };
 
-/* HAPUS DATA */
-
+/* HAPUS */
 window.delData=async(type,id)=>{
-if(!admin()||!confirm("Yakin ingin menghapus data ini?"))return;
-
+if(!isAdmin()||!confirm("Yakin ingin menghapus data?"))return;
 try{
-let arr=type==="m"?mon:docs;
-let x=arr.find(v=>v.id===id);
+let arr=type==="m"?mon:docs,x=arr.find(v=>v.id===id);
 if(!x)return;
-
-await deleteDoc(doc(db,"divisions",x.division,
-type==="m"?"monitoring":"documentation",id));
-
-await loadData();
-msg("Data berhasil dihapus.");
-}catch(e){
-msg("Gagal menghapus: "+e.message);
-}
+await deleteDoc(doc(db,"divisions",x.division,type==="m"?"monitoring":"documentation",id));
+await loadData();msg("Data berhasil dihapus.");
+}catch(e){msg("Gagal: "+e.message);}
 };
 
-/* EXPORT CSV */
-
+/* EXPORT */
 window.exportCSV=()=>{
-let rows=[[
-"Jenis","Tanggal","Divisi","Alat","Lokasi","Pekerjaan",
-"Pengawas","Mulai","Akhir","Jam","Hasil/Catatan","Foto 1","Foto 2"
-]];
-
-filt(mon).forEach(x=>rows.push([
-"Monitoring",x.date,x.division,x.equipment,x.location,
-x.job,x.supervisor,x.start,x.end,x.hours,x.result,x.photo1,x.photo2
-]));
-
-filt(docs).forEach(x=>rows.push([
-"Dokumentasi",x.date,x.division,x.equipment,x.location,
-x.job,x.supervisor,"","","",x.notes,x.photo,""
-]));
-
-let csv="\uFEFF"+rows.map(r=>r.map(v=>
-'"'+String(v??"").replace(/"/g,'""')+'"'
-).join(",")).join("\n");
-
+let rows=[["Jenis","Tanggal","Divisi","Alat","Lokasi","Pekerjaan","Pengawas","Mulai","Akhir","Jam","Hasil/Catatan","Foto1","Foto2"]];
+filt(mon).forEach(x=>rows.push(["Monitoring",x.date,x.division,x.equipment,x.location,x.job,x.supervisor,x.start,x.end,x.hours,x.result,x.photo1,x.photo2]));
+filt(docs).forEach(x=>rows.push(["Dokumentasi",x.date,x.division,x.equipment,x.location,x.job,x.supervisor,"","","",x.notes,x.photo,""]));
+let csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
 let a=document.createElement("a");
-a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-a.download="Laporan_Monitoring_KAP2.csv";
-a.click();
-URL.revokeObjectURL(a.href);
+let url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+a.href=url;a.download="Laporan_Monitoring_KAP2.csv";a.click();URL.revokeObjectURL(url);
 };
 
-/* PENGESAHAN */
-
-window.printApproval=()=>{
-let w=window.open("","_blank");
-if(!w){
-alert("Izinkan popup untuk mencetak pengesahan.");
+/* PENGATURAN USER */
+window.createViewer=async()=>{
+if(!isAdmin())return;
+const name=$("uName").value.trim(),email=$("uEmail").value.trim().toLowerCase(),password=$("uPassword").value;
+if(!name||!email||password.length<6){
+$("userMsg").textContent="Nama, email dan password minimal 6 karakter wajib diisi.";
 return;
 }
+$("userMsg").textContent="Membuat akun...";
+try{
+const cred=await createUserWithEmailAndPassword(authCreator,email,password);
+await setDoc(doc(db,"users",cred.user.uid),{
+name:name,email:email,role:"viewer",divisions:divs,active:true,createdAt:new Date().toISOString()
+});
+await signOut(authCreator);
+$("uName").value=$("uEmail").value=$("uPassword").value="";
+$("userMsg").textContent="User Viewer berhasil dibuat.";
+await loadUsers();
+}catch(e){
+try{await signOut(authCreator);}catch{}
+$("userMsg").textContent="Gagal membuat user: "+e.message;
+}
+};
 
-let bulan=esc($("apmonth").value);
-let div=esc($("apdiv").value);
-let asisten=esc($("assistant").value);
-let askep=esc($("askep").value);
-let manager=esc($("manager").value);
+async function loadUsers(){
+if(!isAdmin())return;
+try{
+const s=await getDocs(collection(db,"users"));
+userList=[];
+s.forEach(x=>userList.push({id:x.id,...x.data()}));
+$("userRows").innerHTML=userList.map(x=>`
+<tr>
+<td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td>
+<td>${x.active?"Aktif":"Nonaktif"}</td>
+<td>${x.role==="viewer"?`<button class="${x.active?"red":"green"}" onclick="toggleViewer('${x.id}',${x.active})">${x.active?"Nonaktifkan":"Aktifkan"}</button>`:"ADMIN"}</td>
+</tr>`).join("")||"<tr><td colspan='5'>Belum ada user.</td></tr>";
+}catch(e){$("userMsg").textContent="Gagal memuat user: "+e.message;}
+}
 
-w.document.write(`
-<!DOCTYPE html>
-<html>
-<head>
-<title>Pengesahan Laporan</title>
-<meta charset="UTF-8">
-<style>
-body{font-family:Arial;padding:30px}
-h2{text-align:center}
-.sign{display:flex;justify-content:space-around;text-align:center;margin-top:100px}
-.sign div{width:30%}
-@media(max-width:600px){.sign{gap:20px}}
-</style>
-</head>
-<body>
-<h2>PENGESAHAN LAPORAN MONITORING</h2>
-<p>PT KAHAYAN AGRO PLANTATION (KAP2)</p>
-<p>RAYON 01</p>
-<p>Bulan: ${bulan} | ${div}</p>
-<div class="sign">
-<div>Dibuat oleh<br>Asisten<br><br><br><br>${asisten}</div>
-<div>Diketahui<br>Askep<br><br><br><br>${askep}</div>
-<div>Disetujui<br>Manager<br><br><br><br>${manager}</div>
-</div>
-</body>
-</html>
-`);
+/* AKTIF / NONAKTIF */
+window.toggleViewer=async(id,active)=>{
+if(!isAdmin())return;
+if(!confirm(active?"Nonaktifkan user ini?":"Aktifkan user ini?"))return;
+try{
+await updateDoc(doc(db,"users",id),{active:!active});
+await loadUsers();
+$("userMsg").textContent="Status user diperbarui.";
+}catch(e){$("userMsg").textContent="Gagal: "+e.message;}
+};
 
-w.document.close();
-w.focus();
-setTimeout(()=>w.print(),500);
+/* PRINT PENGESAHAN */
+window.printApproval=()=>{
+let w=window.open("","_blank");
+if(!w){alert("Izinkan popup untuk mencetak.");return;}
+w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Pengesahan</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}.sign{display:flex;justify-content:space-around;text-align:center;margin-top:100px}.sign div{width:30%}</style></head><body>
+<h2>PENGESAHAN LAPORAN MONITORING</h2><p>PT KAHAYAN AGRO PLANTATION (KAP2)</p><p>RAYON 01</p>
+<p>Bulan: ${esc($("apmonth").value)} | ${esc($("apdiv").value)}</p>
+<div class="sign"><div>Dibuat oleh<br>Asisten<br><br><br>${esc($("assistant").value)}</div>
+<div>Diketahui<br>Askep<br><br><br>${esc($("askep").value)}</div>
+<div>Disetujui<br>Manager<br><br><br>${esc($("manager").value)}</div></div>
+</body></html>`);
+w.document.close();w.focus();setTimeout(()=>w.print(),500);
 };
 
 </script>
