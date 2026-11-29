@@ -3,65 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Monitoring Alat Berat KAP2</title>
+<title>Monitoring Alat Berat & Solar KAP2</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#edf2f7;color:#172b40}
-header{background:#153a59;color:white;padding:18px}
-header h2{margin:0;font-size:20px}
-header small{display:block;margin-top:6px}
-main{padding:12px;max-width:1100px;margin:auto}
-.card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
-h3{color:#164467;margin-top:0}
-input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccd5df;border-radius:7px;font-size:14px}
-button{padding:10px 14px;background:#1671ad;color:white;border:0;border-radius:7px;margin:3px;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#edf2f7;color:#172b40}
+header{background:#153a59;color:white;padding:18px}header h2{margin:0;font-size:20px}header small{display:block;margin-top:6px}
+main{padding:12px;max-width:1100px;margin:auto}.card{background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+h3{color:#164467;margin-top:0}input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ccd5df;border-radius:7px;font-size:14px}
+button{padding:10px 14px;background:#1671ad;color:white;border:0;border-radius:7px;margin:3px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
 .red{background:#c0392b}.green{background:#16804b}.gray{background:#65758b}.orange{background:#e67e22}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-table{border-collapse:collapse;width:100%;min-width:1100px;font-size:12px}
-th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
-th{background:#e8f1f8}
-.wrap{overflow:auto}
-.status{background:#e5f3ff;padding:10px;border-radius:7px;margin:8px 0;word-break:break-word}
-.hidden{display:none!important}
-img{max-width:100px;height:auto;border-radius:5px}
-label{font-size:13px;font-weight:bold}
-.hm-result{background:#e5f3ff;font-weight:bold;color:#164467}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}table{border-collapse:collapse;width:100%;min-width:900px;font-size:12px}
+th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}th{background:#e8f1f8}.wrap{overflow:auto}
+.status{background:#e5f3ff;padding:10px;border-radius:7px;margin:8px 0;word-break:break-word}.hidden{display:none!important}
+img{max-width:100px;height:auto;border-radius:5px}label{font-size:13px;font-weight:bold}.hm-result{background:#e5f3ff;font-weight:bold;color:#164467}
 .photo-box{border:1px solid #d5e0e9;border-radius:9px;padding:12px;margin:8px 0 14px;background:#f8fbfd}
-.photo-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.photo-actions button{flex:1;min-width:130px}
-.photo-preview{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
-.photo-preview img{width:100px;height:85px;object-fit:cover;border:1px solid #ccd5df}
-.photo-name{font-size:12px;color:#526579;word-break:break-word}
-.photo-hint{font-size:12px;color:#65758b;margin-top:5px}
+.photo-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.photo-actions button{flex:1;min-width:130px}
+.photo-preview{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.photo-preview img{width:100px;height:85px;object-fit:cover;border:1px solid #ccd5df}
+.photo-name{font-size:12px;color:#526579;word-break:break-word}.photo-hint{font-size:12px;color:#65758b;margin-top:5px}
 .badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#e5f3ff;color:#164467;font-size:12px;font-weight:bold}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.photo-actions{flex-direction:column}.photo-actions button{width:100%;margin:2px 0}}
 @media print{button,input,select,textarea,#login,.no-print,#userPanel,#systemPanel{display:none!important}body{background:white}.card{box-shadow:none}table{min-width:0;font-size:10px}th,td{padding:4px}header{background:white;color:black}}
 </style>
 </head>
 <body>
-<header>
-<h2>MONITORING ALAT BERAT</h2>
-<small>PT KAHAYAN AGRO PLANTATION (KAP2) · RAYON 01</small>
-</header>
+<header><h2>MONITORING ALAT BERAT & SOLAR</h2><small>PT KAHAYAN AGRO PLANTATION (KAP2) · RAYON 01</small></header>
 <main>
 <section id="login" class="card">
-<h3>Login Monitoring Alat Berat</h3>
-<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email">
+<h3>Login Monitoring Alat Berat</h3><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email">
 <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-<button id="loginBtn" onclick="loginUser()">LOGIN</button>
-<div id="loginMsg" class="status">Silakan login.</div>
+<button id="loginBtn" onclick="loginUser()">LOGIN</button><div id="loginMsg" class="status">Silakan login.</div>
 </section>
-
 <div id="app" class="hidden">
-<section class="card">
-<b id="userInfo"></b> <span id="roleBadge" class="badge"></span>
-<button class="gray" onclick="logout()">Keluar</button>
-<div id="msg" class="status">Siap.</div>
-</section>
-
+<section class="card"><b id="userInfo"></b> <span id="roleBadge" class="badge"></span><button class="gray" onclick="logout()">Keluar</button><div id="msg" class="status">Siap.</div></section>
 <nav class="card no-print" style="display:flex;flex-wrap:wrap;gap:5px">
 <button id="navMonitoring" onclick="goSection('inputPanel')">Monitoring</button>
+<button id="navSolar" onclick="goSection('solarPanel')">Solar Monitoring</button>
 <button id="navDocumentation" onclick="goSection('docPanel')">Dokumentasi</button>
 <button onclick="goSection('archivePanel')">Arsip</button>
 <button id="approvalMenu" onclick="goSection('approvalPanel')">Pengesahan</button>
@@ -71,47 +46,64 @@ label{font-size:13px;font-weight:bold}
 
 <section id="inputPanel" class="card">
 <h3>Monitoring Alat Berat</h3><input type="hidden" id="mid">
-<label>Tanggal</label><input type="date" id="date">
-<label>Divisi</label><select id="division"></select>
-<label>Jenis Alat</label>
-<select id="equipment"><option value="">Pilih Alat</option><option>Excavator</option><option>Bulldozer</option><option>Grader</option><option>Compactor</option><option>Dump Truck</option><option>Traktor</option><option>Water Truck</option><option>Crane</option><option>Lainnya</option></select>
-<label>Lokasi / Blok</label><input id="location" placeholder="Lokasi / Blok">
-<label>Jenis Pekerjaan</label><input id="job" placeholder="Jenis pekerjaan">
-<label>Pengawas</label><input id="supervisor" placeholder="Nama pengawas">
+<label>Tanggal</label><input type="date" id="date"><label>Divisi</label><select id="division"></select>
+<label>Jenis Alat</label><select id="equipment"><option value="">Pilih Alat</option><option>Excavator</option><option>Bulldozer</option><option>Grader</option><option>Compactor</option><option>Dump Truck</option><option>Traktor</option><option>Water Truck</option><option>Crane</option><option>Lainnya</option></select>
+<label>Lokasi / Blok</label><input id="location" placeholder="Lokasi / Blok"><label>Jenis Pekerjaan</label><input id="job" placeholder="Jenis pekerjaan"><label>Pengawas</label><input id="supervisor" placeholder="Nama pengawas">
 <div class="grid"><div><label>Jam Mulai</label><input type="time" id="start"></div><div><label>Jam Akhir</label><input type="time" id="end"></div></div>
 <label>Total Jam Operasional</label><input id="hours" readonly placeholder="Otomatis dari jam mulai dan akhir">
-<h3>Data Hour Meter (HM)</h3>
-<div class="grid"><div><label>HM Awal</label><input type="number" id="hmStart" step="0.1" min="0" placeholder="Contoh: 1250.5"></div><div><label>HM Akhir</label><input type="number" id="hmEnd" step="0.1" min="0" placeholder="Contoh: 1258.5"></div></div>
-<label>Total HM Kerja (Jam)</label><input id="hmTotal" class="hm-result" readonly placeholder="Otomatis dihitung">
-<label>Hasil Pekerjaan</label><textarea id="result" placeholder="Hasil pekerjaan / meter / volume"></textarea>
-<h3>Foto HM Awal</h3>
-<div class="photo-box"><label>Foto HM Awal</label><input type="file" id="photo1Camera" accept="image/*" capture="environment" hidden><input type="file" id="photo1Gallery" accept="image/*" hidden>
+<h3>Data Hour Meter (HM)</h3><div class="grid"><div><label>HM Awal</label><input type="number" id="hmStart" step="0.1" min="0"></div><div><label>HM Akhir</label><input type="number" id="hmEnd" step="0.1" min="0"></div></div>
+<label>Total HM Kerja (Jam)</label><input id="hmTotal" class="hm-result" readonly><label>Hasil Pekerjaan</label><textarea id="result"></textarea>
+<h3>Foto HM Awal</h3><div class="photo-box"><label>Foto HM Awal</label><input type="file" id="photo1Camera" accept="image/*" capture="environment" hidden><input type="file" id="photo1Gallery" accept="image/*" hidden>
 <div class="photo-actions"><button type="button" onclick="choosePhoto('photo1','camera')">📷 AMBIL FOTO</button><button type="button" class="green" onclick="choosePhoto('photo1','gallery')">🖼️ UPLOAD DARI GALERI</button></div>
-<div class="photo-preview"><img id="photo1Preview" class="hidden" alt="Preview HM Awal"><span id="photo1Name" class="photo-name">Belum ada foto dipilih.</span></div><div class="photo-hint">Pilih kamera atau galeri.</div></div>
-<h3>Foto HM Akhir</h3>
-<div class="photo-box"><label>Foto HM Akhir</label><input type="file" id="photo2Camera" accept="image/*" capture="environment" hidden><input type="file" id="photo2Gallery" accept="image/*" hidden>
+<div class="photo-preview"><img id="photo1Preview" class="hidden" alt="Preview HM Awal"><span id="photo1Name" class="photo-name">Belum ada foto dipilih.</span></div></div>
+<h3>Foto HM Akhir</h3><div class="photo-box"><label>Foto HM Akhir</label><input type="file" id="photo2Camera" accept="image/*" capture="environment" hidden><input type="file" id="photo2Gallery" accept="image/*" hidden>
 <div class="photo-actions"><button type="button" onclick="choosePhoto('photo2','camera')">📷 AMBIL FOTO</button><button type="button" class="green" onclick="choosePhoto('photo2','gallery')">🖼️ UPLOAD DARI GALERI</button></div>
-<div class="photo-preview"><img id="photo2Preview" class="hidden" alt="Preview HM Akhir"><span id="photo2Name" class="photo-name">Belum ada foto dipilih.</span></div><div class="photo-hint">Foto diunggah saat data disimpan.</div></div>
+<div class="photo-preview"><img id="photo2Preview" class="hidden" alt="Preview HM Akhir"><span id="photo2Name" class="photo-name">Belum ada foto dipilih.</span></div></div>
 <button id="saveMonitoringBtn" onclick="saveMonitoring()">SIMPAN MONITORING</button><button class="gray" onclick="resetMonitoring()">RESET</button>
 </section>
 
+<section id="solarPanel" class="card hidden">
+<h3>MONITORING SOLAR TANGKI PUSAT</h3>
+<div class="grid">
+<div class="status"><b>Total Solar Masuk</b><h2 id="solarIn">0 Liter</h2></div>
+<div class="status"><b>Total Solar Keluar</b><h2 id="solarOut">0 Liter</h2></div>
+</div>
+<div class="status"><b>SISA STOK SOLAR PUSAT</b><h2 id="solarStock">0 Liter</h2></div>
+<p class="photo-hint">Stok pusat digunakan bersama oleh Divisi 01–10. Semua transaksi solar tercatat dalam satu buku transaksi.</p>
+<hr><h3>Input Transaksi Solar</h3><input type="hidden" id="fuelId">
+<label>Jenis Transaksi</label><select id="fuelType"><option value="IN">SOLAR MASUK — Penerimaan Tangki</option><option value="OUT">SOLAR KELUAR — Penyaluran ke Alat</option></select>
+<label>Tanggal</label><input type="date" id="fuelDate">
+<div id="fuelDivisionBox" class="hidden"><label>Divisi Tujuan</label><select id="fuelDivision"></select></div>
+<div id="fuelEquipmentBox" class="hidden">
+<label>Jenis Alat</label><select id="fuelEquipment"><option value="">Pilih Alat</option><option>Excavator</option><option>Bulldozer</option><option>Grader</option><option>Compactor</option><option>Dump Truck</option><option>Traktor</option><option>Water Truck</option><option>Crane</option><option>Lainnya</option></select>
+<label>Nomor Unit / Kode Alat</label><input id="fuelUnit" placeholder="Contoh: EX-01">
+<label>Hour Meter Saat Pengisian</label><input type="number" id="fuelHM" min="0" step="0.1" placeholder="Contoh: 1258.5">
+</div>
+<label>Jumlah Solar (Liter)</label><input type="number" id="fuelLiters" min="0.1" step="0.1" placeholder="Jumlah liter">
+<label>Nama Petugas</label><input id="fuelOfficer" placeholder="Nama petugas"><label>Operator / Penerima</label><input id="fuelOperator" placeholder="Nama operator atau penerima">
+<label>Keterangan</label><textarea id="fuelNotes" placeholder="Nomor surat jalan atau keterangan transaksi"></textarea>
+<button class="green" id="saveFuelBtn" onclick="saveFuel()">SIMPAN TRANSAKSI SOLAR</button><button class="gray" onclick="resetFuel()">RESET</button>
+<hr><h3>Riwayat Transaksi Solar</h3>
+<label>Filter Bulan</label><input type="month" id="fuelMonth"><label>Filter Divisi</label><select id="fuelFilterDivision"><option value="">Semua Divisi</option></select>
+<label>Jenis Transaksi</label><select id="fuelFilterType"><option value="">Semua Transaksi</option><option value="IN">Solar Masuk</option><option value="OUT">Solar Keluar</option></select>
+<button onclick="loadFuel()">MUAT ULANG</button><button class="green" onclick="exportFuelCSV()">EXPORT SOLAR CSV</button><button class="gray" onclick="window.print()">CETAK / PDF</button>
+<div class="wrap"><table><thead><tr><th>Tanggal</th><th>Transaksi</th><th>Divisi</th><th>Alat</th><th>Unit</th><th>HM</th><th>Liter</th><th>Petugas</th><th>Penerima</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="fuelRows"></tbody></table></div>
+<h3>Rekap Konsumsi Solar per Alat</h3><div class="wrap"><table><thead><tr><th>Divisi</th><th>Alat</th><th>Unit</th><th>Total Liter Keluar</th><th>Selisih HM</th><th>Liter / HM</th></tr></thead><tbody id="fuelReportRows"></tbody></table></div>
+</section>
+
 <section id="docPanel" class="card">
-<h3>Dokumentasi Pekerjaan</h3><input type="hidden" id="did">
-<label>Tanggal</label><input type="date" id="ddate"><label>Divisi</label><select id="ddivision"></select>
+<h3>Dokumentasi Pekerjaan</h3><input type="hidden" id="did"><label>Tanggal</label><input type="date" id="ddate"><label>Divisi</label><select id="ddivision"></select>
 <label>Jenis Alat</label><input id="dequipment"><label>Lokasi / Blok</label><input id="dlocation"><label>Jenis Pekerjaan</label><input id="djob"><label>Pengawas</label><input id="dsupervisor"><label>Catatan</label><textarea id="dnotes"></textarea>
 <h3>Foto Dokumentasi</h3><div class="photo-box"><label>Pilih Foto Dokumentasi</label><input type="file" id="dphotoCamera" accept="image/*" capture="environment" hidden><input type="file" id="dphotoGallery" accept="image/*" hidden>
 <div class="photo-actions"><button type="button" onclick="choosePhoto('dphoto','camera')">📷 AMBIL FOTO</button><button type="button" class="green" onclick="choosePhoto('dphoto','gallery')">🖼️ UPLOAD DARI GALERI</button></div>
-<div class="photo-preview"><img id="dphotoPreview" class="hidden" alt="Preview dokumentasi"><span id="dphotoName" class="photo-name">Belum ada foto dipilih.</span></div><div class="photo-hint">Foto dokumentasi wajib tersedia.</div></div>
+<div class="photo-preview"><img id="dphotoPreview" class="hidden" alt="Preview dokumentasi"><span id="dphotoName" class="photo-name">Belum ada foto dipilih.</span></div></div>
 <button id="saveDocBtn" onclick="saveDocumentation()">SIMPAN DOKUMENTASI</button><button class="gray" onclick="resetDoc()">RESET</button>
 </section>
 
 <section id="archivePanel" class="card">
-<h3>Arsip Laporan</h3>
-<label>Filter Divisi</label><select id="filterDiv"><option value="">Semua Divisi</option></select>
-<label>Filter Bulan</label><input type="month" id="filterMonth">
-<label>Jenis Data</label><select id="filterType"><option value="all">Semua</option><option value="monitoring">Monitoring</option><option value="documentation">Dokumentasi</option></select>
-<input id="search" placeholder="Cari blok / alat / pekerjaan">
-<button onclick="loadData()">MUAT ULANG</button><button class="green" onclick="exportCSV()">EXPORT CSV</button><button class="gray" onclick="window.print()">CETAK / PDF</button>
+<h3>Arsip Laporan</h3><label>Filter Divisi</label><select id="filterDiv"><option value="">Semua Divisi</option></select>
+<label>Filter Bulan</label><input type="month" id="filterMonth"><label>Jenis Data</label><select id="filterType"><option value="all">Semua</option><option value="monitoring">Monitoring</option><option value="documentation">Dokumentasi</option></select>
+<input id="search" placeholder="Cari blok / alat / pekerjaan"><button onclick="loadData()">MUAT ULANG</button><button class="green" onclick="exportCSV()">EXPORT CSV</button><button class="gray" onclick="window.print()">CETAK / PDF</button>
 <h3>Laporan Monitoring Alat Berat</h3><div class="wrap"><table><thead><tr><th>Tanggal</th><th>Divisi</th><th>Alat</th><th>Lokasi</th><th>Pekerjaan</th><th>Jam Operasional</th><th>HM Awal</th><th>HM Akhir</th><th>Total HM Kerja</th><th>Hasil</th><th>Foto HM</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
 <h3>Dokumentasi Pekerjaan</h3><div class="wrap"><table><thead><tr><th>Tanggal</th><th>Divisi</th><th>Alat</th><th>Lokasi</th><th>Pekerjaan</th><th>Pengawas</th><th>Foto</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="drows"></tbody></table></div>
 </section>
@@ -119,124 +111,137 @@ label{font-size:13px;font-weight:bold}
 <section id="userPanel" class="card hidden">
 <h3>Manajemen Pengguna</h3><p>Hanya Superadmin yang dapat membuat, mengubah status, dan mengatur role akun Admin atau Viewer. Akun Superadmin utama dilindungi.</p>
 <div class="card"><h3>Tambah User Baru</h3><label>Nama User</label><input id="uName" placeholder="Nama user"><label>Email Login</label><input id="uEmail" type="email" placeholder="Email login user"><label>Password</label><input id="uPassword" type="password" placeholder="Password minimal 6 karakter">
-<label>Role</label><select id="uRole"><option value="viewer">Viewer</option><option value="admin">Admin Operasional</option></select>
-<button class="green" onclick="createUser()">TAMBAH USER</button><div id="userMsg" class="status">Isi data user baru.</div></div>
+<label>Role</label><select id="uRole"><option value="viewer">Viewer</option><option value="admin">Admin Operasional</option></select><button class="green" onclick="createUser()">TAMBAH USER</button><div id="userMsg" class="status">Isi data user baru.</div></div>
 <div class="card"><h3>Daftar User</h3><div class="wrap"><table style="min-width:700px"><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="userRows"></tbody></table></div></div>
 </section>
 
 <section id="systemPanel" class="card hidden">
-<h3>Kontrol Sistem — Superadmin</h3><p>Ringkasan sistem dan pintasan pengelolaan Firebase. Perubahan Security Rules dan IAM tetap dilakukan melalui Firebase Console, bukan dari browser pengguna.</p>
-<div class="grid"><div class="status"><b>Total monitoring</b><div id="countMon">0</div></div><div class="status"><b>Total dokumentasi</b><div id="countDocs">0</div></div><div class="status"><b>Total pengguna</b><div id="countUsers">-</div></div><div class="status"><b>Status akun</b><div id="systemUser">Aktif</div></div></div>
-<p><b>Project Firebase:</b> aplikasi-dokumentasi-alat</p>
-<button class="orange" onclick="openFirebaseConsole()">BUKA FIREBASE CONSOLE</button>
-<button class="gray" onclick="refreshSystem()">PERBARUI RINGKASAN</button>
-<div class="status">Keamanan: UID Superadmin dikunci pada aplikasi. Hak akses database wajib dilindungi juga dengan Firestore Security Rules.</div>
+<h3>Kontrol Sistem — Superadmin</h3><p>Ringkasan sistem dan pintasan pengelolaan Firebase. Security Rules tetap dikelola melalui Firebase Console.</p>
+<div class="grid"><div class="status"><b>Total monitoring</b><div id="countMon">0</div></div><div class="status"><b>Total dokumentasi</b><div id="countDocs">0</div></div><div class="status"><b>Total transaksi solar</b><div id="countFuel">0</div></div><div class="status"><b>Total pengguna</b><div id="countUsers">-</div></div><div class="status"><b>Status akun</b><div id="systemUser">Aktif</div></div></div>
+<p><b>Project Firebase:</b> aplikasi-dokumentasi-alat</p><button class="orange" onclick="openFirebaseConsole()">BUKA FIREBASE CONSOLE</button><button class="gray" onclick="refreshSystem()">PERBARUI RINGKASAN</button>
 </section>
 
 <section id="approvalPanel" class="card">
 <h3>Pengesahan Laporan Bulanan</h3><label>Bulan</label><input type="month" id="apmonth"><label>Divisi</label><select id="apdiv"></select>
-<label>Dibuat oleh — Asisten</label><input id="assistant"><label>Diketahui — Askep</label><input id="askep"><label>Disetujui — Manager</label><input id="manager">
-<button onclick="printApproval()">CETAK PENGESAHAN</button>
+<label>Dibuat oleh — Asisten</label><input id="assistant"><label>Diketahui — Askep</label><input id="askep"><label>Disetujui — Manager</label><input id="manager"><button onclick="printApproval()">CETAK PENGESAHAN</button>
 </section>
-</div>
-</main>
+</div></main>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,collection,addDoc,getDocs,updateDoc,deleteDoc,serverTimestamp,setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,collection,addDoc,getDocs,updateDoc,deleteDoc,serverTimestamp,setDoc,runTransaction,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyBR1eVPhqsrNblMhZtlsQProBT8aDqMCIw",
-authDomain:"aplikasi-dokumentasi-alat.firebaseapp.com",
-projectId:"aplikasi-dokumentasi-alat",
-storageBucket:"aplikasi-dokumentasi-alat.firebasestorage.app",
-messagingSenderId:"477325483032",
-appId:"1:477325483032:web:1c8ca661347336925e376d",
-measurementId:"G-ET6L7L2FZJ"
-};
-const SUPERADMIN_UID="o24XXpSpQFdPv33Pmivsj3VujAo1";
-const CLOUD="qcprs3cv";
-const PRESET="kap2_monitoring_unsigned";
-const appFirebase=initializeApp(firebaseConfig);
-const auth=getAuth(appFirebase);
-const db=getFirestore(appFirebase);
-const appCreator=initializeApp(firebaseConfig,"UserCreator");
-const authCreator=getAuth(appCreator);
-let user=null,profile=null,mon=[],docs=[],userList=[];
+const firebaseConfig={apiKey:"AIzaSyBR1eVPhqsrNblMhZtlsQProBT8aDqMCIw",authDomain:"aplikasi-dokumentasi-alat.firebaseapp.com",projectId:"aplikasi-dokumentasi-alat",storageBucket:"aplikasi-dokumentasi-alat.firebasestorage.app",messagingSenderId:"477325483032",appId:"1:477325483032:web:1c8ca661347336925e376d",measurementId:"G-ET6L7L2FZJ"};
+const SUPERADMIN_UID="o24XXpSpQFdPv33Pmivsj3VujAo1",CLOUD="qcprs3cv",PRESET="kap2_monitoring_unsigned";
+const appFirebase=initializeApp(firebaseConfig),auth=getAuth(appFirebase),db=getFirestore(appFirebase);
+const appCreator=initializeApp(firebaseConfig,"UserCreator"),authCreator=getAuth(appCreator);
+let user=null,profile=null,mon=[],docs=[],userList=[],fuelData=[];
 const selectedPhotos={photo1:null,photo2:null,dphoto:null};
 const $=id=>document.getElementById(id);
 const divs=Array.from({length:10},(_,i)=>"DIVISI_"+String(i+1).padStart(2,"0"));
 function fill(id,all=false){$(id).innerHTML=all?'<option value="">Semua Divisi</option>':'';divs.forEach(d=>{let o=document.createElement("option");o.value=d;o.textContent=d.replace("_"," ");$(id).appendChild(o);});}
-["division","ddivision","apdiv"].forEach(id=>fill(id));fill("filterDiv",true);
-const now=new Date();const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
-$("date").value=$("ddate").value=localDate;$("filterMonth").value=$("apmonth").value=localDate.slice(0,7);
-function msg(t){$("msg").textContent=t;}
-function isSuperadmin(){return !!user&&user.uid===SUPERADMIN_UID&&profile?.role==="superadmin"&&profile?.active===true;}
-function isAdmin(){return profile?.active===true&&["admin","superadmin"].includes(profile?.role);}
-function canInput(){return isAdmin();}
-function canEdit(){return isSuperadmin();}
-function canDelete(){return isAdmin();}
-function isViewer(){return profile?.role==="viewer"&&profile?.active===true;}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function col(d,c){return collection(db,"divisions",d,c);}
+["division","ddivision","apdiv","fuelDivision"].forEach(id=>fill(id));fill("filterDiv",true);fill("fuelFilterDivision",true);
+const now=new Date(),localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("date").value=$("ddate").value=$("fuelDate").value=localDate;$("filterMonth").value=$("apmonth").value=$("fuelMonth").value=localDate.slice(0,7);
+function msg(t){$("msg").textContent=t}
+function isSuperadmin(){return !!user&&user.uid===SUPERADMIN_UID&&profile?.role==="superadmin"&&profile?.active===true}
+function isAdmin(){return profile?.active===true&&["admin","superadmin"].includes(profile?.role)}
+function canInput(){return isAdmin()}function canEdit(){return isSuperadmin()}function canDelete(){return isAdmin()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function col(d,c){return collection(db,"divisions",d,c)}
 function showAllowedSections(){
-$("navMonitoring").classList.toggle("hidden",!canInput());
-$("navDocumentation").classList.toggle("hidden",!canInput());
-$("approvalMenu").classList.toggle("hidden",!isAdmin());
-$("userMenu").classList.toggle("hidden",!isSuperadmin());
-$("systemMenu").classList.toggle("hidden",!isSuperadmin());
-$("inputPanel").classList.toggle("hidden",!canInput());
-$("docPanel").classList.toggle("hidden",!canInput());
-$("approvalPanel").classList.toggle("hidden",!isAdmin());
-$("saveMonitoringBtn").classList.toggle("hidden",!canInput());
-$("saveDocBtn").classList.toggle("hidden",!canInput());
+ $("navMonitoring").classList.toggle("hidden",!canInput());$("navDocumentation").classList.toggle("hidden",!canInput());
+ $("navSolar").classList.toggle("hidden",!canInput());$("approvalMenu").classList.toggle("hidden",!isAdmin());
+ $("userMenu").classList.toggle("hidden",!isSuperadmin());$("systemMenu").classList.toggle("hidden",!isSuperadmin());
+ $("inputPanel").classList.toggle("hidden",!canInput());$("docPanel").classList.toggle("hidden",!canInput());
+ $("solarPanel").classList.toggle("hidden",!canInput());$("approvalPanel").classList.toggle("hidden",!isAdmin());
+ $("saveMonitoringBtn").classList.toggle("hidden",!canInput());$("saveDocBtn").classList.toggle("hidden",!canInput());
 }
 window.goSection=id=>{
-if((id==="inputPanel"||id==="docPanel")&&!canInput())return;
-if(id==="approvalPanel"&&!isAdmin())return;
-if((id==="userPanel"||id==="systemPanel")&&!isSuperadmin())return;
-document.querySelectorAll("#inputPanel,#docPanel,#archivePanel,#userPanel,#systemPanel,#approvalPanel").forEach(x=>x.classList.add("hidden"));
-$(id).classList.remove("hidden");
-if(id==="userPanel")loadUsers();
-if(id==="systemPanel")refreshSystem();
+ if((["inputPanel","docPanel","solarPanel"].includes(id))&&!canInput())return;
+ if(id==="approvalPanel"&&!isAdmin())return;if(["userPanel","systemPanel"].includes(id)&&!isSuperadmin())return;
+ document.querySelectorAll("#inputPanel,#solarPanel,#docPanel,#archivePanel,#userPanel,#systemPanel,#approvalPanel").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");if(id==="userPanel")loadUsers();if(id==="systemPanel")refreshSystem();if(id==="solarPanel")loadFuel();
 };
 window.choosePhoto=(key,source)=>$(key+(source==="camera"?"Camera":"Gallery")).click();
-function clearPhotoInput(key){$(key+"Camera").value="";$(key+"Gallery").value="";selectedPhotos[key]=null;}
-function showPhotoPreview(key,file){const preview=$(key+"Preview"),name=$(key+"Name");if(!file){if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);preview.src="";preview.classList.add("hidden");name.textContent="Belum ada foto dipilih.";return;}if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);const url=URL.createObjectURL(file);preview.dataset.objectUrl=url;preview.src=url;preview.classList.remove("hidden");name.textContent="Foto dipilih: "+file.name;}
-function setupPhotoPicker(key){[key+"Camera",key+"Gallery"].forEach(id=>$(id).addEventListener("change",event=>{const file=event.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){alert("File harus berupa gambar.");event.target.value="";return;}if(file.size>15*1024*1024){alert("Ukuran foto maksimal 15 MB.");event.target.value="";return;}$(id.endsWith("Camera")?key+"Gallery":key+"Camera").value="";selectedPhotos[key]=file;showPhotoPreview(key,file);}));}
+function clearPhotoInput(key){$(key+"Camera").value="";$(key+"Gallery").value="";selectedPhotos[key]=null}
+function showPhotoPreview(key,file){const preview=$(key+"Preview"),name=$(key+"Name");if(!file){if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);preview.src="";preview.classList.add("hidden");name.textContent="Belum ada foto dipilih.";return}if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);const url=URL.createObjectURL(file);preview.dataset.objectUrl=url;preview.src=url;preview.classList.remove("hidden");name.textContent="Foto dipilih: "+file.name}
+function setupPhotoPicker(key){[key+"Camera",key+"Gallery"].forEach(id=>$(id).addEventListener("change",event=>{const file=event.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){alert("File harus berupa gambar.");event.target.value="";return}if(file.size>15*1024*1024){alert("Ukuran foto maksimal 15 MB.");event.target.value="";return}$(id.endsWith("Camera")?key+"Gallery":key+"Camera").value="";selectedPhotos[key]=file;showPhotoPreview(key,file)}))}
 ["photo1","photo2","dphoto"].forEach(setupPhotoPicker);
-$("start").oninput=$("end").oninput=()=>{let a=$("start").value,b=$("end").value;if(!a||!b){$("hours").value="";return;}let x=a.split(":").map(Number),y=b.split(":").map(Number),n=(y[0]*60+y[1])-(x[0]*60+x[1]);if(n<0)n+=1440;$("hours").value=(n/60).toFixed(2)+" jam";};
-function calculateHM(){let a=$("hmStart").value,b=$("hmEnd").value;if(a===""||b===""){$("hmTotal").value="";return;}a=Number(a);b=Number(b);$("hmTotal").value=(!Number.isFinite(a)||!Number.isFinite(b)||b<a)?"HM tidak valid":(b-a).toFixed(2)+" jam";}
+$("start").oninput=$("end").oninput=()=>{let a=$("start").value,b=$("end").value;if(!a||!b){$("hours").value="";return}let x=a.split(":").map(Number),y=b.split(":").map(Number),n=y[0]*60+y[1]-(x[0]*60+x[1]);if(n<0)n+=1440;$("hours").value=(n/60).toFixed(2)+" jam"};
+function calculateHM(){let a=$("hmStart").value,b=$("hmEnd").value;if(a===""||b===""){$("hmTotal").value="";return}a=Number(a);b=Number(b);$("hmTotal").value=(!Number.isFinite(a)||!Number.isFinite(b)||b<a)?"HM tidak valid":(b-a).toFixed(2)+" jam"}
 $("hmStart").oninput=$("hmEnd").oninput=calculateHM;
 
-async function upload(file){if(!file)return "";if(!file.type.startsWith("image/"))throw Error("File harus berupa gambar.");if(file.size>15*1024*1024)throw Error("Ukuran foto maksimal 15 MB.");try{let uploadFile=file;try{if(typeof createImageBitmap==="function"){let bitmap=await createImageBitmap(file),scale=Math.min(1,1600/bitmap.width),canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();let blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.78));if(blob)uploadFile=blob;}}catch(e){console.warn("Kompresi foto dilewati",e);}let form=new FormData();form.append("file",uploadFile,"foto.jpg");form.append("upload_preset",PRESET);let response=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/image/upload",{method:"POST",body:form}),result=await response.json();if(!response.ok||!result.secure_url)throw Error(result.error?.message||"Cloudinary menolak upload.");return result.secure_url;}catch(e){throw Error("Upload foto gagal: "+e.message);}}
+async function upload(file){if(!file)return "";if(!file.type.startsWith("image/"))throw Error("File harus berupa gambar.");if(file.size>15*1024*1024)throw Error("Ukuran foto maksimal 15 MB.");try{let uploadFile=file;try{if(typeof createImageBitmap==="function"){let bitmap=await createImageBitmap(file),scale=Math.min(1,1600/bitmap.width),canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();let blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.78));if(blob)uploadFile=blob}}catch(e){console.warn("Kompresi foto dilewati",e)}let form=new FormData();form.append("file",uploadFile,"foto.jpg");form.append("upload_preset",PRESET);let response=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD+"/image/upload",{method:"POST",body:form}),result=await response.json();if(!response.ok||!result.secure_url)throw Error(result.error?.message||"Cloudinary menolak upload.");return result.secure_url}catch(e){throw Error("Upload foto gagal: "+e.message)}}
 
-async function loginUser(){const email=$("email").value.trim().toLowerCase(),password=$("password").value,btn=$("loginBtn");if(!email||!password){$("loginMsg").textContent="Email dan password wajib diisi.";return;}btn.disabled=true;btn.textContent="MEMERIKSA...";$("loginMsg").textContent="Menghubungkan...";try{await signInWithEmailAndPassword(auth,email,password);}catch(e){let p="Login gagal: "+e.code;if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(e.code))p="Email atau password salah.";else if(e.code==="auth/unauthorized-domain")p="Domain website belum diizinkan di Firebase Authentication.";else if(e.code==="auth/too-many-requests")p="Terlalu banyak percobaan. Tunggu beberapa saat.";else if(e.code==="auth/network-request-failed")p="Internet bermasalah.";$("loginMsg").textContent=p;}finally{btn.disabled=false;btn.textContent="LOGIN";}}
-window.loginUser=loginUser;
-window.logout=async()=>{await signOut(auth);$("password").value="";$("loginMsg").textContent="Silakan login kembali.";};
-onAuthStateChanged(auth,async u=>{user=u;if(!u){profile=null;$("login").classList.remove("hidden");$("app").classList.add("hidden");return;}$("loginMsg").textContent="Memeriksa profil...";try{const s=await getDoc(doc(db,"users",u.uid));if(!s.exists())throw Error("Profil tidak ditemukan di Firestore users.");profile=s.data();if(profile.active!==true)throw Error("Akun tidak aktif.");if(!["superadmin","admin","viewer"].includes(profile.role))throw Error("Role tidak valid.");if(u.uid===SUPERADMIN_UID&&profile.role!=="superadmin")throw Error("UID Admin Utama tidak memiliki role superadmin.");$("login").classList.add("hidden");$("app").classList.remove("hidden");$("userInfo").textContent=(profile.name||u.email)+" | "+profile.role.toUpperCase();$("roleBadge").textContent=isSuperadmin()?"AKSES PENUH":isAdmin()?"ADMIN OPERASIONAL":"LIHAT & EKSPOR";showAllowedSections();await loadData();goSection(canInput()?"inputPanel":"archivePanel");}catch(e){$("login").classList.remove("hidden");$("app").classList.add("hidden");$("loginMsg").textContent="Gagal membuka profil: "+e.message;await signOut(auth);}});
+async function loginUser(){const email=$("email").value.trim().toLowerCase(),password=$("password").value,btn=$("loginBtn");if(!email||!password){$("loginMsg").textContent="Email dan password wajib diisi.";return}btn.disabled=true;btn.textContent="MEMERIKSA...";$("loginMsg").textContent="Menghubungkan...";try{await signInWithEmailAndPassword(auth,email,password)}catch(e){let p="Login gagal: "+e.code;if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(e.code))p="Email atau password salah.";else if(e.code==="auth/unauthorized-domain")p="Domain website belum diizinkan di Firebase Authentication.";else if(e.code==="auth/too-many-requests")p="Terlalu banyak percobaan. Tunggu beberapa saat.";else if(e.code==="auth/network-request-failed")p="Internet bermasalah.";$("loginMsg").textContent=p}finally{btn.disabled=false;btn.textContent="LOGIN"}}
+window.loginUser=loginUser;window.logout=async()=>{await signOut(auth);$("password").value="";$("loginMsg").textContent="Silakan login kembali."};
+onAuthStateChanged(auth,async u=>{user=u;if(!u){profile=null;$("login").classList.remove("hidden");$("app").classList.add("hidden");return} $("loginMsg").textContent="Memeriksa profil...";try{const s=await getDoc(doc(db,"users",u.uid));if(!s.exists())throw Error("Profil tidak ditemukan di Firestore users.");profile=s.data();if(profile.active!==true)throw Error("Akun tidak aktif.");if(!["superadmin","admin","viewer"].includes(profile.role))throw Error("Role tidak valid.");if(u.uid===SUPERADMIN_UID&&profile.role!=="superadmin")throw Error("UID Admin Utama tidak memiliki role superadmin.");$("login").classList.add("hidden");$("app").classList.remove("hidden");$("userInfo").textContent=(profile.name||u.email)+" | "+profile.role.toUpperCase();$("roleBadge").textContent=isSuperadmin()?"AKSES PENUH":isAdmin()?"ADMIN OPERASIONAL":"LIHAT & EKSPOR";showAllowedSections();await loadData();if(canInput())await loadFuel();goSection(canInput()?"inputPanel":"archivePanel")}catch(e){$("login").classList.remove("hidden");$("app").classList.add("hidden");$("loginMsg").textContent="Gagal membuka profil: "+e.message;await signOut(auth)}});
 
-window.resetMonitoring=()=>{$("mid").value="";["equipment","location","job","supervisor","start","end","hours","result","hmStart","hmEnd","hmTotal"].forEach(x=>$(x).value="");["photo1","photo2"].forEach(k=>{clearPhotoInput(k);showPhotoPreview(k,null);});$("date").value=localDate;$("division").value="DIVISI_01";};
-window.saveMonitoring=async()=>{if(!canInput())return;const id=$("mid").value;if(id&&!canEdit()){msg("Admin Operasional tidak memiliki izin mengedit data.");return;}try{msg("Memeriksa data monitoring...");const div=$("division").value,old=mon.find(x=>x.id===id);let a=$("hmStart").value===""?null:Number($("hmStart").value),b=$("hmEnd").value===""?null:Number($("hmEnd").value);if((a===null)!==(b===null))throw Error("HM Awal dan HM Akhir harus diisi bersamaan.");if(a!==null&&(!Number.isFinite(a)||!Number.isFinite(b)||b<a))throw Error("HM Awal atau HM Akhir tidak valid.");if(id&&!old)throw Error("Data yang akan diedit tidak ditemukan.");msg("Mengunggah foto HM...");const p1=selectedPhotos.photo1?await upload(selectedPhotos.photo1):old?.photo1||"",p2=selectedPhotos.photo2?await upload(selectedPhotos.photo2):old?.photo2||"";const data={date:$("date").value,division:div,equipment:$("equipment").value,location:$("location").value,job:$("job").value,supervisor:$("supervisor").value,start:$("start").value,end:$("end").value,hours:Number(($("hours").value||"0").replace(" jam","")),hmStart:a,hmEnd:b,hmTotal:a===null?0:Number((b-a).toFixed(2)),result:$("result").value,photo1:p1,photo2:p2,updatedAt:serverTimestamp()};if(!data.date||!data.equipment||!data.location||!data.job)throw Error("Tanggal, alat, lokasi dan pekerjaan wajib diisi.");msg("Menyimpan ke Firebase...");if(id){if(old.division!==div){await deleteDoc(doc(db,"divisions",old.division,"monitoring",id));await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()});}else await updateDoc(doc(db,"divisions",div,"monitoring",id),data);}else await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()});resetMonitoring();await loadData();msg("Monitoring berhasil disimpan.");}catch(e){console.error(e);msg("Gagal: "+e.message);}};
-window.resetDoc=()=>{$("did").value="";["dequipment","dlocation","djob","dsupervisor","dnotes"].forEach(x=>$(x).value="");clearPhotoInput("dphoto");showPhotoPreview("dphoto",null);$("ddate").value=localDate;$("ddivision").value="DIVISI_01";};
-window.saveDocumentation=async()=>{if(!canInput())return;const id=$("did").value;if(id&&!canEdit()){msg("Admin Operasional tidak memiliki izin mengedit data.");return;}try{msg("Memeriksa dokumentasi...");const div=$("ddivision").value,old=docs.find(x=>x.id===id);if(id&&!old)throw Error("Data yang akan diedit tidak ditemukan.");const photo=selectedPhotos.dphoto?await upload(selectedPhotos.dphoto):old?.photo||"";if(!photo)throw Error("Foto dokumentasi wajib dipilih.");const data={date:$("ddate").value,division:div,equipment:$("dequipment").value,location:$("dlocation").value,job:$("djob").value,supervisor:$("dsupervisor").value,notes:$("dnotes").value,photo,updatedAt:serverTimestamp()};if(!data.date||!data.location||!data.job)throw Error("Tanggal, lokasi dan pekerjaan wajib diisi.");if(id){if(old.division!==div){await deleteDoc(doc(db,"divisions",old.division,"documentation",id));await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()});}else await updateDoc(doc(db,"divisions",div,"documentation",id),data);}else await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()});resetDoc();await loadData();msg("Dokumentasi berhasil disimpan.");}catch(e){console.error(e);msg("Gagal menyimpan dokumentasi: "+e.message);}};
-window.loadData=async()=>{if(!user)return;try{msg("Mengambil data...");mon=[];docs=[];for(const d of divs){const a=await getDocs(col(d,"monitoring"));a.forEach(s=>mon.push({id:s.id,division:d,...s.data()}));const b=await getDocs(col(d,"documentation"));b.forEach(s=>docs.push({id:s.id,division:d,...s.data()}));}mon.sort((a,b)=>(b.date||"").localeCompare(a.date||""));docs.sort((a,b)=>(b.date||"").localeCompare(a.date||""));render();msg("Data berhasil dimuat.");}catch(e){console.error(e);msg("Gagal memuat: "+e.message);}};
-function filt(arr){const d=$("filterDiv").value,m=$("filterMonth").value,q=$("search").value.toLowerCase();return arr.filter(x=>(!d||x.division===d)&&(!m||(x.date||"").startsWith(m))&&(!q||[x.location,x.equipment,x.job,x.result,x.notes,x.supervisor].join(" ").toLowerCase().includes(q)));}
+window.resetMonitoring=()=>{$("mid").value="";["equipment","location","job","supervisor","start","end","hours","result","hmStart","hmEnd","hmTotal"].forEach(x=>$(x).value="");["photo1","photo2"].forEach(k=>{clearPhotoInput(k);showPhotoPreview(k,null)});$("date").value=localDate;$("division").value="DIVISI_01"};
+window.saveMonitoring=async()=>{if(!canInput())return;const id=$("mid").value;if(id&&!canEdit()){msg("Admin Operasional tidak memiliki izin mengedit data.");return}try{msg("Memeriksa data monitoring...");const div=$("division").value,old=mon.find(x=>x.id===id);let a=$("hmStart").value===""?null:Number($("hmStart").value),b=$("hmEnd").value===""?null:Number($("hmEnd").value);if((a===null)!==(b===null))throw Error("HM Awal dan HM Akhir harus diisi bersamaan.");if(a!==null&&(!Number.isFinite(a)||!Number.isFinite(b)||b<a))throw Error("HM Awal atau HM Akhir tidak valid.");if(id&&!old)throw Error("Data yang akan diedit tidak ditemukan.");msg("Mengunggah foto HM...");const p1=selectedPhotos.photo1?await upload(selectedPhotos.photo1):old?.photo1||"",p2=selectedPhotos.photo2?await upload(selectedPhotos.photo2):old?.photo2||"";const data={date:$("date").value,division:div,equipment:$("equipment").value,location:$("location").value,job:$("job").value,supervisor:$("supervisor").value,start:$("start").value,end:$("end").value,hours:Number(($("hours").value||"0").replace(" jam","")),hmStart:a,hmEnd:b,hmTotal:a===null?0:Number((b-a).toFixed(2)),result:$("result").value,photo1:p1,photo2:p2,updatedAt:serverTimestamp()};if(!data.date||!data.equipment||!data.location||!data.job)throw Error("Tanggal, alat, lokasi dan pekerjaan wajib diisi.");msg("Menyimpan ke Firebase...");if(id){if(old.division!==div){await deleteDoc(doc(db,"divisions",old.division,"monitoring",id));await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()})}else await updateDoc(doc(db,"divisions",div,"monitoring",id),data)}else await addDoc(col(div,"monitoring"),{...data,createdAt:serverTimestamp()});resetMonitoring();await loadData();msg("Monitoring berhasil disimpan.")}catch(e){console.error(e);msg("Gagal: "+e.message)}};
+window.resetDoc=()=>{$("did").value="";["dequipment","dlocation","djob","dsupervisor","dnotes"].forEach(x=>$(x).value="");clearPhotoInput("dphoto");showPhotoPreview("dphoto",null);$("ddate").value=localDate;$("ddivision").value="DIVISI_01"};
+window.saveDocumentation=async()=>{if(!canInput())return;const id=$("did").value;if(id&&!canEdit()){msg("Admin Operasional tidak memiliki izin mengedit data.");return}try{msg("Memeriksa dokumentasi...");const div=$("ddivision").value,old=docs.find(x=>x.id===id);if(id&&!old)throw Error("Data yang akan diedit tidak ditemukan.");const photo=selectedPhotos.dphoto?await upload(selectedPhotos.dphoto):old?.photo||"";if(!photo)throw Error("Foto dokumentasi wajib dipilih.");const data={date:$("ddate").value,division:div,equipment:$("dequipment").value,location:$("dlocation").value,job:$("djob").value,supervisor:$("dsupervisor").value,notes:$("dnotes").value,photo,updatedAt:serverTimestamp()};if(!data.date||!data.location||!data.job)throw Error("Tanggal, lokasi dan pekerjaan wajib diisi.");if(id){if(old.division!==div){await deleteDoc(doc(db,"divisions",old.division,"documentation",id));await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()})}else await updateDoc(doc(db,"divisions",div,"documentation",id),data)}else await addDoc(col(div,"documentation"),{...data,createdAt:serverTimestamp()});resetDoc();await loadData();msg("Dokumentasi berhasil disimpan.")}catch(e){console.error(e);msg("Gagal menyimpan dokumentasi: "+e.message)}};
+window.loadData=async()=>{if(!user)return;try{msg("Mengambil data...");mon=[];docs=[];for(const d of divs){const a=await getDocs(col(d,"monitoring"));a.forEach(s=>mon.push({id:s.id,division:d,...s.data()}));const b=await getDocs(col(d,"documentation"));b.forEach(s=>docs.push({id:s.id,division:d,...s.data()}))}mon.sort((a,b)=>(b.date||"").localeCompare(a.date||""));docs.sort((a,b)=>(b.date||"").localeCompare(a.date||""));render();msg("Data berhasil dimuat.")}catch(e){console.error(e);msg("Gagal memuat: "+e.message)}};
+function filt(arr){const d=$("filterDiv").value,m=$("filterMonth").value,q=$("search").value.toLowerCase();return arr.filter(x=>(!d||x.division===d)&&(!m||(x.date||"").startsWith(m))&&(!q||[x.location,x.equipment,x.job,x.result,x.notes,x.supervisor].join(" ").toLowerCase().includes(q)))}
 $("filterDiv").onchange=$("filterMonth").oninput=$("search").oninput=$("filterType").onchange=render;
-function action(id,type){let buttons="";if(canEdit())buttons+=`<button onclick="editData('${type}','${id}')">Edit</button>`;if(canDelete())buttons+=`<button class="red" onclick="delData('${type}','${id}')">Hapus</button>`;return buttons;}
-function render(){const m=filt(mon),d=filt(docs),type=$("filterType").value;$("rows").innerHTML=(type==="documentation"?[]:m).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.division)}</td><td>${esc(x.equipment)}</td><td>${esc(x.location)}</td><td>${esc(x.job)}</td><td>${esc(x.hours||0)} jam</td><td>${x.hmStart??"-"}</td><td>${x.hmEnd??"-"}</td><td><b>${Number(x.hmTotal||0).toFixed(2)} jam</b></td><td>${esc(x.result)}</td><td>${x.photo1?`<a target="_blank" rel="noopener" href="${esc(x.photo1)}">HM Awal</a>`:"-"}<br>${x.photo2?`<a target="_blank" rel="noopener" href="${esc(x.photo2)}">HM Akhir</a>`:"-"}</td><td>${action(x.id,"m")}</td></tr>`).join("")||"<tr><td colspan='12'>Tidak ada data.</td></tr>";$("drows").innerHTML=(type==="monitoring"?[]:d).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.division)}</td><td>${esc(x.equipment)}</td><td>${esc(x.location)}</td><td>${esc(x.job)}</td><td>${esc(x.supervisor)}</td><td>${x.photo?`<a target="_blank" rel="noopener" href="${esc(x.photo)}"><img src="${esc(x.photo)}" alt="Foto dokumentasi"></a>`:"-"}</td><td>${esc(x.notes)}</td><td>${action(x.id,"d")}</td></tr>`).join("")||"<tr><td colspan='9'>Tidak ada data.</td></tr>";}
-window.editData=(type,id)=>{if(!canEdit())return;if(type==="m"){const x=mon.find(v=>v.id===id);if(!x)return;$("mid").value=id;["date","division","equipment","location","job","supervisor","start","end","result"].forEach(k=>$(k).value=x[k]??"");$("hours").value=(x.hours||0)+" jam";$("hmStart").value=x.hmStart??"";$("hmEnd").value=x.hmEnd??"";calculateHM();["photo1","photo2"].forEach(k=>{clearPhotoInput(k);showPhotoPreview(k,null);});$("photo1Name").textContent=x.photo1?"Foto HM Awal lama tersimpan. Pilih foto baru jika ingin mengganti.":"Belum ada foto HM Awal.";$("photo2Name").textContent=x.photo2?"Foto HM Akhir lama tersimpan. Pilih foto baru jika ingin mengganti.":"Belum ada foto HM Akhir.";goSection("inputPanel");}else{const x=docs.find(v=>v.id===id);if(!x)return;$("did").value=id;$("ddate").value=x.date||"";$("ddivision").value=x.division||"DIVISI_01";$("dequipment").value=x.equipment||"";$("dlocation").value=x.location||"";$("djob").value=x.job||"";$("dsupervisor").value=x.supervisor||"";$("dnotes").value=x.notes||"";clearPhotoInput("dphoto");showPhotoPreview("dphoto",null);$("dphotoName").textContent=x.photo?"Foto dokumentasi lama tersimpan. Pilih foto baru jika ingin mengganti.":"Belum ada foto.";goSection("docPanel");}};
-window.delData=async(type,id)=>{if(!canDelete()||!confirm("Yakin ingin menghapus data?"))return;try{const arr=type==="m"?mon:docs,x=arr.find(v=>v.id===id);if(!x)return;await deleteDoc(doc(db,"divisions",x.division,type==="m"?"monitoring":"documentation",id));await loadData();msg("Data berhasil dihapus.");}catch(e){msg("Gagal menghapus: "+e.message);}};
-window.exportCSV=()=>{const rows=[["Jenis","Tanggal","Divisi","Alat","Lokasi","Pekerjaan","Pengawas","Jam Mulai","Jam Akhir","Jam Operasional","HM Awal","HM Akhir","Total HM Kerja","Hasil/Catatan","Foto HM Awal","Foto HM Akhir"]];filt(mon).forEach(x=>rows.push(["Monitoring",x.date,x.division,x.equipment,x.location,x.job,x.supervisor,x.start,x.end,x.hours,x.hmStart??"",x.hmEnd??"",x.hmTotal??0,x.result,x.photo1,x.photo2]));filt(docs).forEach(x=>rows.push(["Dokumentasi",x.date,x.division,x.equipment,x.location,x.job,x.supervisor,"","","","","","",x.notes,x.photo,""]));const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download="Laporan_Monitoring_KAP2.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+function action(id,type){let buttons="";if(canEdit())buttons+=`<button onclick="editData('${type}','${id}')">Edit</button>`;if(canDelete())buttons+=`<button class="red" onclick="delData('${type}','${id}')">Hapus</button>`;return buttons}
+function render(){const m=filt(mon),d=filt(docs),type=$("filterType").value;$("rows").innerHTML=(type==="documentation"?[]:m).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.division)}</td><td>${esc(x.equipment)}</td><td>${esc(x.location)}</td><td>${esc(x.job)}</td><td>${esc(x.hours||0)} jam</td><td>${x.hmStart??"-"}</td><td>${x.hmEnd??"-"}</td><td><b>${Number(x.hmTotal||0).toFixed(2)} jam</b></td><td>${esc(x.result)}</td><td>${x.photo1?`<a target="_blank" rel="noopener" href="${esc(x.photo1)}">HM Awal</a>`:"-"}<br>${x.photo2?`<a target="_blank" rel="noopener" href="${esc(x.photo2)}">HM Akhir</a>`:"-"}</td><td>${action(x.id,"m")}</td></tr>`).join("")||"<tr><td colspan='12'>Tidak ada data.</td></tr>";$("drows").innerHTML=(type==="monitoring"?[]:d).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.division)}</td><td>${esc(x.equipment)}</td><td>${esc(x.location)}</td><td>${esc(x.job)}</td><td>${esc(x.supervisor)}</td><td>${x.photo?`<a target="_blank" rel="noopener" href="${esc(x.photo)}"><img src="${esc(x.photo)}" alt="Foto dokumentasi"></a>`:"-"}</td><td>${esc(x.notes)}</td><td>${action(x.id,"d")}</td></tr>`).join("")||"<tr><td colspan='9'>Tidak ada data.</td></tr>"}
+window.editData=(type,id)=>{if(!canEdit())return;if(type==="m"){const x=mon.find(v=>v.id===id);if(!x)return;$("mid").value=id;["date","division","equipment","location","job","supervisor","start","end","result"].forEach(k=>$(k).value=x[k]??"");$("hours").value=(x.hours||0)+" jam";$("hmStart").value=x.hmStart??"";$("hmEnd").value=x.hmEnd??"";calculateHM();["photo1","photo2"].forEach(k=>{clearPhotoInput(k);showPhotoPreview(k,null)});$("photo1Name").textContent=x.photo1?"Foto HM Awal lama tersimpan. Pilih foto baru jika ingin mengganti.":"Belum ada foto HM Awal.";$("photo2Name").textContent=x.photo2?"Foto HM Akhir lama tersimpan. Pilih foto baru jika ingin mengganti.":"Belum ada foto HM Akhir.";goSection("inputPanel")}else{const x=docs.find(v=>v.id===id);if(!x)return;$("did").value=id;$("ddate").value=x.date||"";$("ddivision").value=x.division||"DIVISI_01";$("dequipment").value=x.equipment||"";$("dlocation").value=x.location||"";$("djob").value=x.job||"";$("dsupervisor").value=x.supervisor||"";$("dnotes").value=x.notes||"";clearPhotoInput("dphoto");showPhotoPreview("dphoto",null);$("dphotoName").textContent=x.photo?"Foto dokumentasi lama tersimpan. Pilih foto baru jika ingin mengganti.":"Belum ada foto.";goSection("docPanel")}};
+window.delData=async(type,id)=>{if(!canDelete()||!confirm("Yakin ingin menghapus data?"))return;try{const arr=type==="m"?mon:docs,x=arr.find(v=>v.id===id);if(!x)return;await deleteDoc(doc(db,"divisions",x.division,type==="m"?"monitoring":"documentation",id));await loadData();msg("Data berhasil dihapus.")}catch(e){msg("Gagal menghapus: "+e.message)}};
+window.exportCSV=()=>{const rows=[["Jenis","Tanggal","Divisi","Alat","Lokasi","Pekerjaan","Pengawas","Jam Mulai","Jam Akhir","Jam Operasional","HM Awal","HM Akhir","Total HM Kerja","Hasil/Catatan","Foto HM Awal","Foto HM Akhir"]];filt(mon).forEach(x=>rows.push(["Monitoring",x.date,x.division,x.equipment,x.location,x.job,x.supervisor,x.start,x.end,x.hours,x.hmStart??"",x.hmEnd??"",x.hmTotal??0,x.result,x.photo1,x.photo2]));filt(docs).forEach(x=>rows.push(["Dokumentasi",x.date,x.division,x.equipment,x.location,x.job,x.supervisor,"","","","","","",x.notes,x.photo,""]));downloadCSV(rows,"Laporan_Monitoring_KAP2.csv")};
+function downloadCSV(rows,name){const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 
-window.createUser=async()=>{if(!isSuperadmin())return;const name=$("uName").value.trim(),email=$("uEmail").value.trim().toLowerCase(),password=$("uPassword").value,role=$("uRole").value;if(!name||!email||password.length<6||!["admin","viewer"].includes(role)){$("userMsg").textContent="Nama, email, password minimal 6 karakter, dan role yang valid wajib diisi.";return;}$("userMsg").textContent="Membuat akun...";try{const cred=await createUserWithEmailAndPassword(authCreator,email,password);await setDoc(doc(db,"users",cred.user.uid),{name,email,role,divisions:divs,active:true,createdAt:new Date().toISOString()});await signOut(authCreator);$("uName").value=$("uEmail").value=$("uPassword").value="";$("userMsg").textContent="Akun "+role+" berhasil dibuat.";await loadUsers();}catch(e){try{await signOut(authCreator);}catch{}$("userMsg").textContent="Gagal membuat user: "+e.message;}};
-async function loadUsers(){if(!isSuperadmin())return;try{const s=await getDocs(collection(db,"users"));userList=[];s.forEach(x=>userList.push({id:x.id,...x.data()}));$("userRows").innerHTML=userList.map(x=>{const protectedUser=x.id===SUPERADMIN_UID;return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${x.active?"Aktif":"Nonaktif"}</td><td>${protectedUser?'<b>AKUN UTAMA (TERKUNCI)</b>':`<select id="role_${esc(x.id)}"><option value="viewer" ${x.role==="viewer"?"selected":""}>Viewer</option><option value="admin" ${x.role==="admin"?"selected":""}>Admin</option></select><button onclick="changeRole('${x.id}')">Simpan Role</button><button class="${x.active?"red":"green"}" onclick="toggleUser('${x.id}',${!!x.active})">${x.active?"Nonaktifkan":"Aktifkan"}</button>`}</td></tr>`;}).join("")||"<tr><td colspan='5'>Belum ada user.</td></tr>";$("countUsers").textContent=String(userList.length);}catch(e){$("userMsg").textContent="Gagal memuat user: "+e.message;}}
-window.changeRole=async id=>{if(!isSuperadmin()||id===SUPERADMIN_UID)return;const role=$("role_"+id)?.value;if(!["admin","viewer"].includes(role))return;try{await updateDoc(doc(db,"users",id),{role});await loadUsers();$("userMsg").textContent="Role pengguna diperbarui.";}catch(e){$("userMsg").textContent="Gagal mengubah role: "+e.message;}};
-window.toggleUser=async(id,active)=>{if(!isSuperadmin()||id===SUPERADMIN_UID)return;if(!confirm(active?"Nonaktifkan akun ini?":"Aktifkan akun ini?"))return;try{await updateDoc(doc(db,"users",id),{active:!active});await loadUsers();$("userMsg").textContent="Status akun diperbarui.";}catch(e){$("userMsg").textContent="Gagal memperbarui status: "+e.message;}};
-window.openFirebaseConsole=()=>{if(!isSuperadmin())return;window.open("https://console.firebase.google.com/project/aplikasi-dokumentasi-alat/overview","_blank","noopener");};
-window.refreshSystem=async()=>{if(!isSuperadmin())return;$("countMon").textContent=String(mon.length);$("countDocs").textContent=String(docs.length);$("systemUser").textContent=(profile?.name||user?.email||"Superadmin")+" — aktif";try{const s=await getDocs(collection(db,"users"));$("countUsers").textContent=String(s.size);}catch(e){$("countUsers").textContent="Tidak dapat dibaca";}};
-window.printApproval=()=>{if(!isAdmin())return;const w=window.open("","_blank");if(!w){alert("Izinkan popup untuk mencetak.");return;}w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Pengesahan</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}.sign{display:flex;justify-content:space-around;text-align:center;margin-top:100px}.sign div{width:30%}</style></head><body><h2>PENGESAHAN LAPORAN MONITORING</h2><p>PT KAHAYAN AGRO PLANTATION (KAP2)</p><p>RAYON 01</p><p>Bulan: ${esc($("apmonth").value)} | ${esc($("apdiv").value)}</p><div class="sign"><div>Dibuat oleh<br>Asisten<br><br><br>${esc($("assistant").value)}</div><div>Diketahui<br>Askep<br><br><br>${esc($("askep").value)}</div><div>Disetujui<br>Manager<br><br><br>${esc($("manager").value)}</div></div></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),500);};
+window.createUser=async()=>{if(!isSuperadmin())return;const name=$("uName").value.trim(),email=$("uEmail").value.trim().toLowerCase(),password=$("uPassword").value,role=$("uRole").value;if(!name||!email||password.length<6||!["admin","viewer"].includes(role)){$("userMsg").textContent="Nama, email, password minimal 6 karakter, dan role valid wajib diisi.";return}$("userMsg").textContent="Membuat akun...";try{const cred=await createUserWithEmailAndPassword(authCreator,email,password);await setDoc(doc(db,"users",cred.user.uid),{name,email,role,divisions:divs,active:true,createdAt:new Date().toISOString()});await signOut(authCreator);$("uName").value=$("uEmail").value=$("uPassword").value="";$("userMsg").textContent="Akun "+role+" berhasil dibuat.";await loadUsers()}catch(e){try{await signOut(authCreator)}catch{}$("userMsg").textContent="Gagal membuat user: "+e.message}};
+async function loadUsers(){if(!isSuperadmin())return;try{const s=await getDocs(collection(db,"users"));userList=[];s.forEach(x=>userList.push({id:x.id,...x.data()}));$("userRows").innerHTML=userList.map(x=>{const locked=x.id===SUPERADMIN_UID;return `<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${x.active?"Aktif":"Nonaktif"}</td><td>${locked?"<b>AKUN UTAMA (TERKUNCI)</b>":`<select id="role_${esc(x.id)}"><option value="viewer" ${x.role==="viewer"?"selected":""}>Viewer</option><option value="admin" ${x.role==="admin"?"selected":""}>Admin</option></select><button onclick="changeRole('${x.id}')">Simpan Role</button><button class="${x.active?"red":"green"}" onclick="toggleUser('${x.id}',${!!x.active})">${x.active?"Nonaktifkan":"Aktifkan"}</button>`}</td></tr>`}).join("")||"<tr><td colspan='5'>Belum ada user.</td></tr>";$("countUsers").textContent=String(userList.length)}catch(e){$("userMsg").textContent="Gagal memuat user: "+e.message}}
+window.changeRole=async id=>{if(!isSuperadmin()||id===SUPERADMIN_UID)return;const role=$("role_"+id)?.value;if(!["admin","viewer"].includes(role))return;try{await updateDoc(doc(db,"users",id),{role});await loadUsers();$("userMsg").textContent="Role pengguna diperbarui."}catch(e){$("userMsg").textContent="Gagal mengubah role: "+e.message}};
+window.toggleUser=async(id,active)=>{if(!isSuperadmin()||id===SUPERADMIN_UID)return;if(!confirm(active?"Nonaktifkan akun ini?":"Aktifkan akun ini?"))return;try{await updateDoc(doc(db,"users",id),{active:!active});await loadUsers();$("userMsg").textContent="Status akun diperbarui."}catch(e){$("userMsg").textContent="Gagal memperbarui status: "+e.message}};
+window.openFirebaseConsole=()=>{if(!isSuperadmin())return;window.open("https://console.firebase.google.com/project/aplikasi-dokumentasi-alat/overview","_blank","noopener")};
+window.refreshSystem=async()=>{if(!isSuperadmin())return;$("countMon").textContent=String(mon.length);$("countDocs").textContent=String(docs.length);$("countFuel").textContent=String(fuelData.length);$("systemUser").textContent=(profile?.name||user?.email||"Superadmin")+" — aktif";try{const s=await getDocs(collection(db,"users"));$("countUsers").textContent=String(s.size)}catch(e){$("countUsers").textContent="Tidak dapat dibaca"}};
+window.printApproval=()=>{if(!isAdmin())return;const w=window.open("","_blank");if(!w){alert("Izinkan popup untuk mencetak.");return}w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Pengesahan</title><style>body{font-family:Arial;padding:30px}h2{text-align:center}.sign{display:flex;justify-content:space-around;text-align:center;margin-top:100px}.sign div{width:30%}</style></head><body><h2>PENGESAHAN LAPORAN MONITORING</h2><p>PT KAHAYAN AGRO PLANTATION (KAP2)</p><p>RAYON 01</p><p>Bulan: ${esc($("apmonth").value)} | ${esc($("apdiv").value)}</p><div class="sign"><div>Dibuat oleh<br>Asisten<br><br><br>${esc($("assistant").value)}</div><div>Diketahui<br>Askep<br><br><br>${esc($("askep").value)}</div><div>Disetujui<br>Manager<br><br><br>${esc($("manager").value)}</div></div></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),500)};
+
+/* SOLAR TANGKI PUSAT: seluruh divisi menggunakan satu ledger */
+function fuelCol(){return collection(db,"fuelTransactions")}
+function fuelStock(){const masuk=fuelData.filter(x=>x.type==="IN").reduce((s,x)=>s+Number(x.liters||0),0),keluar=fuelData.filter(x=>x.type==="OUT").reduce((s,x)=>s+Number(x.liters||0),0);$("solarIn").textContent=masuk.toLocaleString("id-ID")+" Liter";$("solarOut").textContent=keluar.toLocaleString("id-ID")+" Liter";$("solarStock").textContent=(masuk-keluar).toLocaleString("id-ID")+" Liter";return {masuk,keluar,stok:masuk-keluar}}
+function fuelTypeChange(){const out=$("fuelType").value==="OUT";$("fuelDivisionBox").classList.toggle("hidden",!out);$("fuelEquipmentBox").classList.toggle("hidden",!out)}
+$("fuelType").onchange=fuelTypeChange;fuelTypeChange();
+window.resetFuel=()=>{$("fuelId").value="";$("fuelType").value="IN";$("fuelDate").value=localDate;$("fuelDivision").value="DIVISI_01";$("fuelEquipment").value="";$("fuelUnit").value="";$("fuelHM").value="";$("fuelLiters").value="";$("fuelOfficer").value="";$("fuelOperator").value="";$("fuelNotes").value="";fuelTypeChange()};
+async function readFuelFresh(){const snap=await getDocs(fuelCol());return snap.docs.map(s=>({id:s.id,...s.data()}))}
+window.saveFuel=async()=>{
+ if(!canInput())return;
+ const id=$("fuelId").value;if(id&&!canEdit()){msg("Hanya Superadmin yang dapat mengedit transaksi solar.");return}
+ try{
+  const type=$("fuelType").value,date=$("fuelDate").value,liters=Number($("fuelLiters").value);
+  if(!date||!Number.isFinite(liters)||liters<=0)throw Error("Tanggal dan jumlah liter wajib diisi.");
+  const division=type==="OUT"?$("fuelDivision").value:"",equipment=type==="OUT"?$("fuelEquipment").value:"",unit=type==="OUT"?$("fuelUnit").value.trim():"",hm=type==="OUT"?Number($("fuelHM").value):null;
+  if(type==="OUT"&&(!division||!equipment||!unit))throw Error("Divisi, jenis alat, dan nomor unit wajib diisi.");
+  if(type==="OUT"&&(!Number.isFinite(hm)||hm<0))throw Error("HM alat wajib diisi dengan angka valid.");
+  const old=id?fuelData.find(x=>x.id===id):null;if(id&&!old)throw Error("Transaksi solar tidak ditemukan.");
+  const data={type,date,division,equipment,unit,hm,liters,officer:$("fuelOfficer").value.trim(),operator:$("fuelOperator").value.trim(),notes:$("fuelNotes").value.trim(),updatedAt:serverTimestamp()};
+  $("saveFuelBtn").disabled=true;
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(fuelCol());let stock=0;
+   snap.forEach(s=>{const v=s.data();stock+=(v.type==="IN"?1:-1)*Number(v.liters||0)});
+   if(old)stock+=(old.type==="IN"?-1:1)*Number(old.liters||0);
+   if(type==="OUT"&&liters>stock)throw Error("Stok solar tidak mencukupi. Stok tersedia "+stock.toFixed(1)+" liter.");
+   if(id)tx.update(doc(db,"fuelTransactions",id),data);
+   else tx.set(doc(fuelCol()),{...data,createdBy:user.uid,createdAt:serverTimestamp()});
+  });
+  resetFuel();await loadFuel();msg("Transaksi solar berhasil disimpan.");
+ }catch(e){console.error(e);msg("Gagal menyimpan solar: "+e.message)}
+ finally{$("saveFuelBtn").disabled=false}
+};
+window.loadFuel=async()=>{if(!user)return;try{fuelData=await readFuelFresh();fuelData.sort((a,b)=>(b.date||"").localeCompare(a.date||""));fuelStock();renderFuel()}catch(e){console.error(e);msg("Gagal memuat data solar: "+e.message)}};
+function filteredFuel(){const month=$("fuelMonth").value,division=$("fuelFilterDivision").value,type=$("fuelFilterType").value;return fuelData.filter(x=>(!month||(x.date||"").startsWith(month))&&(!division||x.division===division)&&(!type||x.type===type))}
+function renderFuel(){const data=filteredFuel();$("fuelRows").innerHTML=data.map(x=>`<tr><td>${esc(x.date)}</td><td><b>${x.type==="IN"?"SOLAR MASUK":"SOLAR KELUAR"}</b></td><td>${esc(x.division||"-")}</td><td>${esc(x.equipment||"-")}</td><td>${esc(x.unit||"-")}</td><td>${x.hm??"-"}</td><td><b>${Number(x.liters||0).toLocaleString("id-ID")} L</b></td><td>${esc(x.officer)}</td><td>${esc(x.operator)}</td><td>${esc(x.notes)}</td><td>${canEdit()?`<button onclick="editFuel('${x.id}')">Edit</button>`:""}${canDelete()?`<button class="red" onclick="deleteFuel('${x.id}')">Hapus</button>`:""}</td></tr>`).join("")||"<tr><td colspan='11'>Belum ada transaksi solar.</td></tr>";renderFuelReport(data);fuelStock();if($("countFuel"))$("countFuel").textContent=String(fuelData.length)}
+function renderFuelReport(data){
+ const groups={};data.filter(x=>x.type==="OUT").forEach(x=>{const key=[x.division,x.equipment,x.unit].join("|");if(!groups[key])groups[key]={division:x.division,equipment:x.equipment,unit:x.unit,liters:0,events:[]};groups[key].liters+=Number(x.liters||0);groups[key].events.push(x)});
+ $("fuelReportRows").innerHTML=Object.values(groups).map(g=>{const ev=g.events.filter(x=>Number.isFinite(Number(x.hm))).sort((a,b)=>Number(a.hm)-Number(b.hm));const hmDiff=ev.length>=2?Number(ev[ev.length-1].hm)-Number(ev[0].hm):0;const rate=hmDiff>0?(g.liters/hmDiff).toFixed(2):"-";return `<tr><td>${esc(g.division)}</td><td>${esc(g.equipment)}</td><td>${esc(g.unit)}</td><td>${g.liters.toFixed(1)} L</td><td>${hmDiff.toFixed(1)} jam</td><td>${rate==="-"?"Belum cukup data":rate+" L/HM"}</td></tr>`}).join("")||"<tr><td colspan='6'>Belum ada penyaluran solar.</td></tr>";
+}
+window.editFuel=id=>{if(!canEdit())return;const x=fuelData.find(v=>v.id===id);if(!x)return;$("fuelId").value=x.id;$("fuelType").value=x.type;$("fuelDate").value=x.date||localDate;$("fuelDivision").value=x.division||"DIVISI_01";$("fuelEquipment").value=x.equipment||"";$("fuelUnit").value=x.unit||"";$("fuelHM").value=x.hm??"";$("fuelLiters").value=x.liters||"";$("fuelOfficer").value=x.officer||"";$("fuelOperator").value=x.operator||"";$("fuelNotes").value=x.notes||"";fuelTypeChange();goSection("solarPanel")};
+window.deleteFuel=async id=>{if(!canDelete()||!confirm("Hapus transaksi solar ini?"))return;try{await runTransaction(db,async tx=>{const ref=doc(db,"fuelTransactions",id),snap=await tx.get(ref);if(!snap.exists())throw Error("Transaksi tidak ditemukan.");const target=snap.data();if(target.type==="IN"){const all=await tx.get(fuelCol());let totalOut=0;all.forEach(s=>{if(s.data().type==="OUT")totalOut+=Number(s.data().liters||0)});const otherIn=(()=>{let n=0;all.forEach(s=>{if(s.id!==id&&s.data().type==="IN")n+=Number(s.data().liters||0)});return n})();if(otherIn-totalOut<0)throw Error("Tidak dapat menghapus penerimaan karena akan membuat stok negatif.")}tx.delete(ref)});await loadFuel();msg("Transaksi solar berhasil dihapus.")}catch(e){msg("Gagal menghapus transaksi: "+e.message)}};
+window.exportFuelCSV=()=>{const rows=[["Tanggal","Jenis","Divisi","Alat","Unit","HM","Liter","Petugas","Penerima","Keterangan"]];filteredFuel().forEach(x=>rows.push([x.date,x.type,x.division,x.equipment,x.unit,x.hm,x.liters,x.officer,x.operator,x.notes]));downloadCSV(rows,"Laporan_Solar_Pusat_KAP2.csv")};
+$("fuelMonth").onchange=$("fuelFilterDivision").onchange=$("fuelFilterType").onchange=renderFuel;
 </script>
-</body>
-</html>
+</body></html>
